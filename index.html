@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IBK기업은행 임직원 전용 유플러스 특판</title>
+    <!-- 폰트: Noto Sans KR -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- 아이콘: FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'ibk-blue': '#00489A',     // IBK기업은행 메인 다크블루
+                        'ibk-accent': '#009CDE',   // IBK기업은행 포인트 라이트블루
+                        'ibk-hover': '#0082ba',    // 호버 상태 컬러
+                        'gray-bg': '#f8f9fa'
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'sans-serif'],
+                        mono: ['"Courier New"', 'Courier', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Noto Sans KR', sans-serif; word-break: keep-all; }
+        .receipt-edge {
+            background-image: radial-gradient(circle at 10px 0, transparent 10px, white 11px);
+            background-size: 20px 20px;
+            background-repeat: repeat-x;
+            height: 10px;
+            margin-top: -10px;
+        }
+        .receipt-edge-bottom {
+            background-image: radial-gradient(circle at 10px 10px, transparent 10px, white 11px);
+            background-size: 20px 20px;
+            background-repeat: repeat-x;
+            height: 10px;
+            margin-bottom: -10px;
+        }
+    </style>
+</head>
+<body class="bg-gray-bg text-gray-800 antialiased">
+
+    <!-- [섹션 1: 메인 타이틀] -->
+    <header class="text-white pt-20 pb-16 px-4 text-center relative overflow-hidden bg-ibk-blue" style="background-image: url('mainbanner.jpg'); background-size: cover; background-position: center;">
+        <div class="absolute inset-0 bg-ibk-blue bg-opacity-80"></div>
+        <div class="max-w-4xl mx-auto relative z-10">
+            <span class="inline-block py-1 px-3 rounded-full bg-ibk-accent text-sm font-bold mb-4 animate-pulse">IBK기업은행 임직원 단독 혜택</span>
+            <h1 class="text-4xl md:text-5xl font-black mb-6 leading-tight">
+                IBK기업은행 임직원 한정!<br>
+                <span class="text-ibk-accent">LG유플러스 통신비 파격 절감</span> 페스티벌
+            </h1>
+            <p class="text-lg md:text-xl text-gray-300 mb-8">대한민국 경제의 든든한 동반자, IBK기업은행 임직원 여러분을 위한 특별한 혜택을 확인하세요.</p>
+            <button onclick="openModal()" class="bg-ibk-accent hover:bg-ibk-hover text-white font-bold py-3 px-8 rounded-full text-lg shadow-lg transition-colors">단독 시크릿 혜택 신청하기</button>
+        </div>
+        <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+            <div class="absolute w-96 h-96 bg-ibk-accent rounded-full blur-3xl -top-20 -left-20"></div>
+            <div class="absolute w-96 h-96 bg-blue-400 rounded-full blur-3xl -bottom-20 -right-20"></div>
+        </div>
+    </header>
+
+    <!-- [섹션 2: 파트너 소개] -->
+    <section class="bg-white py-12 px-4 shadow-sm relative z-20 -mt-6 mx-4 md:mx-auto max-w-5xl rounded-2xl border border-gray-100">
+        <div class="text-center mb-8"><h2 class="text-2xl font-bold text-ibk-blue">믿을 수 있는 특판 파트너, <span class="text-ibk-accent">한빛컴퍼니</span></h2></div>
+        
+        <!-- 모바일 가로 스크롤(Carousel) 적용 -->
+        <div class="flex overflow-x-auto md:grid md:grid-cols-3 gap-4 md:gap-6 text-center pb-4 snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+            <div class="p-6 md:p-4 flex-shrink-0 w-[85%] md:w-auto snap-center bg-gray-50 md:bg-transparent rounded-2xl md:rounded-none border border-gray-100 md:border-none">
+                <div class="w-16 h-16 bg-blue-50 text-ibk-blue rounded-full flex items-center justify-center mx-auto mb-4 text-2xl"><i class="fas fa-award"></i></div>
+                <h3 class="font-bold text-lg mb-2">10년의 노하우</h3>
+                <p class="text-gray-600 text-sm">오랜 기간 검증된 안정성과 탄탄한 고객 관리 서비스</p>
+            </div>
+            <div class="p-6 md:p-4 flex-shrink-0 w-[85%] md:w-auto snap-center bg-gray-50 md:bg-transparent rounded-2xl md:rounded-none border border-gray-100 md:border-none">
+                <div class="w-16 h-16 bg-ibk-accent text-white rounded-full flex items-center justify-center mx-auto mb-4 text-2xl"><i class="fas fa-store"></i></div>
+                <h3 class="font-bold text-lg mb-2">대구/경북 11개 직영점</h3>
+                <p class="text-gray-600 text-sm">언제 어디서든 빠르고 편리한 오프라인 CS 지원</p>
+            </div>
+            <div class="p-6 md:p-4 flex-shrink-0 w-[85%] md:w-auto snap-center bg-gray-50 md:bg-transparent rounded-2xl md:rounded-none border border-gray-100 md:border-none">
+                <div class="w-16 h-16 bg-blue-50 text-ibk-blue rounded-full flex items-center justify-center mx-auto mb-4 text-2xl"><i class="fas fa-handshake"></i></div>
+                <h3 class="font-bold text-lg mb-2">LGU+ 공식 대리점</h3>
+                <p class="text-gray-600 text-sm">IBK기업은행 임직원 여러분의 통신 컨설팅 전담</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- [섹션 3: 메인 단말기 혜택 (S26 Ultra)] -->
+    <section class="py-16 px-4 max-w-5xl mx-auto">
+        <div class="text-center mb-10">
+            <h2 class="text-3xl font-black text-ibk-blue mb-3">IBK기업은행 임직원이 가장 많이 선택하는 프리미엄</h2>
+            <p class="text-2xl font-bold text-ibk-accent">갤럭시 S26 울트라</p>
+        </div>
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden flex flex-col md:flex-row border border-gray-200">
+            <div class="md:w-1/2 p-8 flex items-center justify-center bg-gray-50">
+                <div class="relative w-full max-w-xs aspect-[9/16] bg-white rounded-3xl border-8 border-gray-800 flex items-center justify-center overflow-hidden shadow-2xl">
+                    <img src="s26ultra.jpg" alt="갤럭시 S26 울트라" class="w-full h-full object-cover">
+                </div>
+            </div>
+            <div class="md:w-1/2 p-8 md:p-10 flex flex-col justify-center">
+                <div class="space-y-4">
+                    <!-- 상세 리스트 -->
+                    <div class="border-t border-b border-gray-100 py-4 space-y-3">
+                        <div class="flex justify-between items-center"><span class="text-gray-500">출고가</span><span class="font-bold text-gray-400 line-through" id="val-s26u-price">1,698,400원</span></div>
+                        <div class="flex justify-between items-center"><span class="text-ibk-accent font-bold">추가지원금</span><span class="font-bold text-ibk-accent" id="val-s26u-support">500,000원</span></div>
+                        <div class="flex justify-between items-center"><span class="text-gray-800 font-bold">기기값</span><span class="font-bold text-gray-800" id="val-s26u-device">1,198,400원</span></div>
+                        <div class="flex justify-between items-center"><span class="text-gray-500">요금제</span><span class="font-bold" id="val-s26u-plan">85,000원</span></div>
+                    </div>
+                    <!-- 할인 조건 -->
+                    <div class="bg-blue-50 p-4 rounded-xl text-sm text-gray-700 border border-blue-100 mt-2">
+                        <p class="font-bold text-ibk-blue mb-2"><i class="fas fa-check text-blue-500"></i> 할인 조건</p>
+                        <ul class="list-decimal pl-5 space-y-1.5 font-medium">
+                            <li id="val-s26u-cond1">요금제 6개월 유지</li>
+                            <li id="val-s26u-cond2">부가 서비스 3개월 유지_부가 서비스명, 월 1,234원</li>
+                            <li id="val-s26u-cond3">보험 서비스 3개월 유지_보험 서비스명, 월 1,234원</li>
+                        </ul>
+                    </div>
+                </div>
+                <button onclick="openModal('갤럭시 S26 울트라')" class="mt-6 w-full py-4 border-2 border-ibk-blue text-ibk-blue font-bold rounded-xl hover:bg-ibk-blue hover:text-white transition-colors">이 모델로 혜택 상담받기</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- [섹션 4: 추천 라인업] -->
+    <section class="py-12 px-4 max-w-5xl mx-auto border-t border-gray-200">
+        <div class="text-center mb-10"><h2 class="text-2xl font-bold text-ibk-blue">취향대로 고르는 <span class="text-ibk-accent">맞춤형 특별 지원 스마트폰</span></h2></div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+            <!-- S26+ -->
+            <div class="bg-white rounded-2xl shadow p-5 border border-gray-100 flex flex-col">
+                <div class="h-40 bg-gray-50 rounded-xl mb-4 flex items-center justify-center overflow-hidden p-2"><img src="s26plus.jpg" alt="갤럭시 S26+" class="w-full h-full object-contain mix-blend-darken"></div>
+                <h3 class="font-bold text-lg mb-3 text-center">갤럭시 S26+</h3>
+                <div class="text-sm space-y-2 mb-4 flex-grow border-t border-gray-100 py-3">
+                    <div class="flex justify-between"><span class="text-gray-500">출고가</span><span class="line-through text-gray-400" id="val-s26p-price">1,353,000원</span></div>
+                    <div class="flex justify-between"><span class="text-ibk-accent font-bold">추가지원금</span><span class="text-ibk-accent font-bold" id="val-s26p-support">353,000원</span></div>
+                    <div class="flex justify-between"><span class="text-gray-700 font-bold">기기값</span><span class="font-bold" id="val-s26p-device">1,000,000원</span></div>
+                    <div class="flex justify-between"><span class="text-gray-500">요금제</span><span id="val-s26p-plan">85,000원</span></div>
+                </div>
+                <!-- 할인 조건 -->
+                <div class="bg-blue-50 p-3 rounded-lg text-[11px] text-gray-700 border border-blue-100 mb-4 text-left leading-tight">
+                    <p class="font-bold text-ibk-blue mb-1"><i class="fas fa-check text-blue-500"></i> 할인 조건</p>
+                    <ul class="list-decimal pl-4 space-y-1">
+                        <li id="val-s26p-cond1">요금제 6개월 유지</li>
+                        <li id="val-s26p-cond2">부가 서비스 3개월 유지_부가 서비스명, 월 1,234원</li>
+                        <li id="val-s26p-cond3">보험 서비스 3개월 유지_보험 서비스명, 월 1,234원</li>
+                    </ul>
+                </div>
+                <button onclick="openModal('갤럭시 S26+')" class="w-full py-2 bg-gray-800 text-white rounded-lg text-sm hover:bg-ibk-accent transition-colors">상담 신청</button>
+            </div>
+
+            <!-- S26 -->
+            <div class="bg-white rounded-2xl shadow p-5 border border-gray-100 flex flex-col">
+                <div class="h-40 bg-gray-50 rounded-xl mb-4 flex items-center justify-center overflow-hidden p-2"><img src="s26.jpg" alt="갤럭시 S26" class="w-full h-full object-contain mix-blend-darken"></div>
+                <h3 class="font-bold text-lg mb-3 text-center">갤럭시 S26</h3>
+                <div class="text-sm space-y-2 mb-4 flex-grow border-t border-gray-100 py-3">
+                    <div class="flex justify-between"><span class="text-gray-500">출고가</span><span class="line-through text-gray-400" id="val-s26-price">1,155,000원</span></div>
+                    <div class="flex justify-between"><span class="text-ibk-accent font-bold">추가지원금</span><span class="text-ibk-accent font-bold" id="val-s26-support">155,000원</span></div>
+                    <div class="flex justify-between"><span class="text-gray-700 font-bold">기기값</span><span class="font-bold" id="val-s26-device">1,000,000원</span></div>
+                    <div class="flex justify-between"><span class="text-gray-500">요금제</span><span id="val-s26-plan">61,000원</span></div>
+                </div>
+                <!-- 할인 조건 -->
+                <div class="bg-blue-50 p-3 rounded-lg text-[11px] text-gray-700 border border-blue-100 mb-4 text-left leading-tight">
+                    <p class="font-bold text-ibk-blue mb-1"><i class="fas fa-check text-blue-500"></i> 할인 조건</p>
+                    <ul class="list-decimal pl-4 space-y-1">
+                        <li id="val-s26-cond1">요금제 6개월 유지</li>
+                        <li id="val-s26-cond2">부가 서비스 3개월 유지_부가 서비스명, 월 1,234원</li>
+                        <li id="val-s26-cond3">보험 서비스 3개월 유지_보험 서비스명, 월 1,234원</li>
+                    </ul>
+                </div>
+                <button onclick="openModal('갤럭시 S26')" class="w-full py-2 bg-gray-800 text-white rounded-lg text-sm hover:bg-ibk-accent transition-colors">상담 신청</button>
+            </div>
+
+            <!-- iPhone 17 Pro -->
+            <div class="bg-white rounded-2xl shadow p-5 border border-gray-100 flex flex-col">
+                <div class="h-40 bg-gray-50 rounded-xl mb-4 flex items-center justify-center overflow-hidden p-2"><img src="iphone17pro.jpg" alt="아이폰17 프로" class="w-full h-full object-contain mix-blend-darken"></div>
+                <h3 class="font-bold text-lg mb-3 text-center">아이폰17 프로</h3>
+                <div class="text-sm space-y-2 mb-4 flex-grow border-t border-gray-100 py-3">
+                    <div class="flex justify-between"><span class="text-gray-500">출고가</span><span class="line-through text-gray-400" id="val-ip17-price">1,550,000원</span></div>
+                    <div class="flex justify-between"><span class="text-ibk-accent font-bold">추가지원금</span><span class="text-ibk-accent font-bold" id="val-ip17-support">250,000원</span></div>
+                    <div class="flex justify-between"><span class="text-gray-700 font-bold">기기값</span><span class="font-bold" id="val-ip17-device">1,300,000원</span></div>
+                    <div class="flex justify-between"><span class="text-gray-500">요금제</span><span id="val-ip17-plan">85,000원</span></div>
+                </div>
+                <!-- 할인 조건 -->
+                <div class="bg-blue-50 p-3 rounded-lg text-[11px] text-gray-700 border border-blue-100 mb-4 text-left leading-tight">
+                    <p class="font-bold text-ibk-blue mb-1"><i class="fas fa-check text-blue-500"></i> 할인 조건</p>
+                    <ul class="list-decimal pl-4 space-y-1">
+                        <li id="val-ip17-cond1">요금제 6개월 유지</li>
+                        <li id="val-ip17-cond2">부가 서비스 3개월 유지_부가 서비스명, 월 1,234원</li>
+                        <li id="val-ip17-cond3">보험 서비스 3개월 유지_보험 서비스명, 월 1,234원</li>
+                    </ul>
+                </div>
+                <button onclick="openModal('아이폰17 프로')" class="w-full py-2 bg-gray-800 text-white rounded-lg text-sm hover:bg-ibk-accent transition-colors">상담 신청</button>
+            </div>
+
+            <!-- Kids Phone -->
+            <div class="bg-white rounded-2xl shadow p-5 border border-gray-100 flex flex-col relative">
+                <span class="absolute top-2 left-2 bg-ibk-accent text-white text-[10px] px-2 py-1 rounded font-bold z-10">기기값 무료!</span>
+                <div class="h-40 bg-gray-50 rounded-xl mb-4 flex items-center justify-center p-2"><img src="kidsphone2.jpg" alt="무너에디션2 키즈폰" class="w-full h-full object-contain mix-blend-darken"></div>
+                <h3 class="font-bold text-lg mb-3 text-center text-ibk-accent">무너에디션2 키즈폰</h3>
+                <div class="text-sm space-y-2 mb-4 flex-grow border-t border-gray-100 py-3">
+                    <div class="flex justify-between"><span class="text-gray-500">출고가</span><span class="line-through text-gray-400" id="val-kids-price">319,000원</span></div>
+                    <div class="flex justify-between"><span class="text-ibk-accent font-bold">추가지원금</span><span class="text-ibk-accent font-bold" id="val-kids-support">319,000원</span></div>
+                    <div class="flex justify-between"><span class="text-gray-700 font-bold">기기값</span><span class="font-bold" id="val-kids-device">0원</span></div>
+                    <div class="flex justify-between"><span class="text-gray-500">요금제</span><span id="val-kids-plan">29,000원</span></div>
+                </div>
+                <!-- 할인 조건 -->
+                <div class="bg-blue-50 p-3 rounded-lg text-[11px] text-gray-700 border border-blue-100 mb-4 text-left leading-tight">
+                    <p class="font-bold text-ibk-blue mb-1"><i class="fas fa-check text-blue-500"></i> 할인 조건</p>
+                    <ul class="list-decimal pl-4 space-y-1">
+                        <li id="val-kids-cond1">요금제 6개월 유지</li>
+                        <li id="val-kids-cond2">부가 서비스 3개월 유지_부가 서비스명, 월 1,234원</li>
+                        <li id="val-kids-cond3">보험 서비스 3개월 유지_보험 서비스명, 월 1,234원</li>
+                    </ul>
+                </div>
+                <button onclick="openModal('키즈폰')" class="w-full py-2 bg-gray-800 text-white rounded-lg text-sm hover:bg-ibk-accent transition-colors">상담 신청</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- [섹션 7: 영수증 UI] -->
+    <section class="py-16 px-4 bg-gray-100">
+        <div class="max-w-4xl mx-auto bg-ibk-accent text-white text-center py-6 rounded-2xl shadow-xl transform -translate-y-6 relative z-10 border-4 border-white">
+            <h2 class="text-3xl md:text-5xl font-black tracking-tight">쓰던 폰 그대로 <span class="text-yellow-300">110만원 받기!</span></h2>
+        </div>
+        <div class="max-w-md mx-auto mt-8 bg-white pt-8 pb-4 px-6 shadow-2xl relative">
+            <div class="receipt-edge absolute top-0 left-0 w-full"></div>
+            <div class="text-center border-b-2 border-dashed border-gray-300 pb-6 mb-6">
+                <h3 class="font-mono text-2xl font-bold text-gray-800">U+ 가족 결합 영수증</h3>
+                <p class="font-mono text-gray-500 text-sm mt-1">새 폰 구매 없이 통신사 이동 혜택</p>
+            </div>
+            <div class="font-mono text-gray-700 space-y-5 mb-6">
+                <div>
+                    <div class="flex justify-between"><span>성인 휴대폰 (2명)</span><span>136,500원</span></div>
+                    <div class="text-xs text-gray-500 text-right mt-1">인당 68,250원</div>
+                    <div class="text-[11px] text-ibk-accent font-sans font-bold text-right mt-1 tracking-tight word-keep">(유튜브 프리미엄, 넷플릭스 등 선택 2가지 무료)</div>
+                </div>
+                <div>
+                    <div class="flex justify-between"><span>미성년자 휴대폰 (2명)</span><span class="text-blue-600 font-bold">0원</span></div>
+                    <div class="text-xs text-gray-500 text-right mt-1">인당 0원</div>
+                </div>
+                <div class="flex justify-between text-ibk-blue font-bold pt-2"><span>인터넷 500M + TV</span><span>36,300원</span></div>
+            </div>
+            <div class="border-t-4 border-gray-800 pt-4 mb-4">
+                <div class="flex justify-between items-end"><span class="font-mono font-bold text-gray-800">4인가족 월 청구액</span><span class="font-mono text-3xl font-black text-ibk-blue">172,800원</span></div>
+            </div>
+            <div class="bg-yellow-100 p-4 rounded text-center border border-yellow-300 mt-6"><p class="text-yellow-800 font-bold">★ 가입 즉시 특별 현금 지원금 지급 ★</p></div>
+            <div class="receipt-edge-bottom absolute bottom-0 left-0 w-full"></div>
+        </div>
+        <div class="text-center mt-12">
+            <button onclick="openModal('단말기 없이 요금할인/결합')" class="bg-ibk-accent hover:bg-ibk-hover text-white font-bold py-4 px-10 rounded-full text-xl shadow-xl transform transition hover:scale-105 w-full max-w-sm">우리 가족 맞춤 요금 계산해 보기</button>
+        </div>
+    </section>
+
+    <!-- [푸터] -->
+    <footer class="bg-gray-900 text-gray-400 py-12 px-4 pb-24 md:pb-12">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center">
+            <div class="mb-6 md:mb-0">
+                <h2 class="text-white text-xl font-bold mb-4">믿을 수 있는 특판 파트너, 한빛컴퍼니</h2>
+                <div class="text-sm space-y-1">
+                    <p>상호명: 한빛컴퍼니 | 대표자: 김영주 | 사업자등록번호: 652-06-01248</p>
+                    <p>대표번호: 054-443-8001 | 운영시간: 평일, 휴일 10:00 ~ 20:00</p>
+                    <p class="mt-4 text-gray-500">본 사이트는 IBK기업은행 임직원을 위한 전용 특판 안내 페이지입니다.</p>
+                </div>
+            </div>
+            <div class="flex flex-col gap-3 w-full md:w-auto">
+                <a href="http://pf.kakao.com/_rExbYG/chat" target="_blank" class="bg-yellow-400 text-yellow-900 font-bold py-3 px-6 rounded-lg text-center hover:bg-yellow-500 transition-colors flex items-center justify-center gap-2"><i class="fas fa-comment"></i> 카카오톡 채널 상담</a>
+                <!-- 매장 위치 링크는 여기에 수정하세요 -->
+                <a href="https://naver.me/GSc1O9Tw" target="_blank" class="bg-gray-800 text-white border border-gray-700 font-medium py-3 px-6 rounded-lg text-center hover:bg-gray-700 transition-colors flex items-center justify-center gap-2"><i class="fas fa-map-marker-alt"></i> 매장 위치 보기</a>
+                <button onclick="openPasswordModal()" class="bg-gray-700 text-gray-300 font-medium py-3 px-6 rounded-lg text-center hover:bg-gray-600 transition-colors flex items-center justify-center gap-2"><i class="fas fa-cog"></i> 요금 관리(관리자용)</button>
+            </div>
+        </div>
+    </footer>
+
+    <div class="fixed bottom-6 right-6 z-40">
+        <button onclick="openModal()" class="bg-ibk-accent text-white w-16 h-16 rounded-full shadow-2xl flex items-center justify-center text-2xl hover:bg-ibk-hover hover:scale-110 transition-all duration-300"><i class="fas fa-headset"></i></button>
+    </div>
+
+    <!-- [상담 신청 모달] -->
+    <div id="consultModal" class="fixed inset-0 bg-black bg-opacity-60 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden transform transition-all relative">
+            <div class="bg-ibk-blue py-4 px-6 flex justify-between items-center text-white">
+                <h3 class="font-bold text-lg">특별 혜택 상담 신청</h3>
+                <button onclick="closeModal()" class="text-gray-300 hover:text-white focus:outline-none"><i class="fas fa-times text-xl"></i></button>
+            </div>
+            <form id="consultForm" onsubmit="submitForm(event)" class="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+                <div><label class="block text-sm font-bold text-gray-700 mb-1">이름</label><input type="text" id="userName" required class="w-full border rounded-lg px-4 py-2" placeholder="홍길동"></div>
+                <div><label class="block text-sm font-bold text-gray-700 mb-1">연락처</label><input type="tel" id="userPhone" required class="w-full border rounded-lg px-4 py-2" placeholder="010-1234-5678"></div>
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-1">현재 통신사</label>
+                    <div class="flex gap-2 text-sm">
+                        <label class="flex-1 text-center cursor-pointer"><input type="radio" name="carrier" value="SKT" class="peer hidden" required><div class="border rounded-lg py-2 peer-checked:bg-ibk-accent peer-checked:text-white peer-checked:border-ibk-accent">SKT</div></label>
+                        <label class="flex-1 text-center cursor-pointer"><input type="radio" name="carrier" value="KT" class="peer hidden"><div class="border rounded-lg py-2 peer-checked:bg-ibk-accent peer-checked:text-white peer-checked:border-ibk-accent">KT</div></label>
+                        <label class="flex-1 text-center cursor-pointer"><input type="radio" name="carrier" value="LGU+" class="peer hidden"><div class="border rounded-lg py-2 peer-checked:bg-ibk-accent peer-checked:text-white peer-checked:border-ibk-accent">LGU+</div></label>
+                        <label class="flex-1 text-center cursor-pointer"><input type="radio" name="carrier" value="알뜰폰" class="peer hidden"><div class="border rounded-lg py-2 peer-checked:bg-ibk-accent peer-checked:text-white peer-checked:border-ibk-accent">알뜰폰</div></label>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-1">관심 모델</label>
+                    <select id="modelSelect" class="w-full border rounded-lg px-4 py-2 bg-white">
+                        <option value="갤럭시 S26 울트라">갤럭시 S26 울트라</option><option value="갤럭시 S26+">갤럭시 S26+</option>
+                        <option value="갤럭시 S26">갤럭시 S26</option><option value="아이폰17 프로">아이폰17 프로</option>
+                        <option value="키즈폰">무너에디션2 키즈폰</option><option value="단말기 없이 요금할인/결합">결합형(110만원 지원)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-1">통화 가능 시간대</label>
+                    <select id="timeSelect" class="w-full border rounded-lg px-4 py-2 bg-white">
+                        <option value="아무때나">아무때나 가능</option><option value="오전">오전</option><option value="오후">오후</option><option value="저녁">퇴근 후</option>
+                    </select>
+                </div>
+                <div class="mt-5 text-center">
+                    <p class="text-sm font-bold text-ibk-accent mb-2 bg-sky-50 py-2 rounded-lg border border-sky-100"><i class="fas fa-info-circle"></i> 상담하기 누르신 후에 입력창을 길게 눌러서 '붙여넣기' 하세요</p>
+                    <button type="submit" class="w-full bg-yellow-400 text-yellow-900 font-bold py-3 rounded-xl flex items-center justify-center gap-2"><i class="fas fa-comment"></i> 카카오 채팅 상담하기</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- [관리자 이메일 인증 모달] -->
+    <div id="passwordModal" class="fixed inset-0 bg-black bg-opacity-80 z-[70] hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full">
+            <div class="bg-ibk-blue py-4 px-6 flex justify-between text-white rounded-t-2xl"><h3 class="font-bold"><i class="fas fa-lock"></i> 관리자 로그인</h3><button onclick="closePasswordModal()"><i class="fas fa-times"></i></button></div>
+            <div class="p-6">
+                <p class="text-sm text-gray-600 mb-4">Firebase에 등록된 계정으로 로그인하세요.</p>
+                <input type="email" id="adminEmailInput" class="w-full border rounded-lg px-4 py-3 mb-3" placeholder="이메일 (예: admin@hbit.com)">
+                <input type="password" id="adminPasswordInput" class="w-full border rounded-lg px-4 py-3 mb-2" placeholder="비밀번호" onkeypress="if(event.key==='Enter') checkAdminPassword()">
+                <p id="passwordErrorMsg" class="text-red-500 text-xs hidden mb-4">로그인 실패: 이메일이나 비밀번호를 확인하세요.</p>
+                <button onclick="checkAdminPassword()" class="w-full bg-ibk-blue text-white font-bold py-3 rounded-xl mt-2">안전하게 로그인</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- [관리자 전용: 요금 관리 세부 모달] -->
+    <div id="adminModal" class="fixed inset-0 bg-black bg-opacity-80 z-[60] hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden flex flex-col max-h-[90vh]">
+            <div class="bg-gray-800 py-4 px-6 flex justify-between text-white shrink-0"><h3 class="font-bold"><i class="fas fa-cog"></i> 단말기 요금 관리 시스템</h3><button onclick="closeAdminModal()"><i class="fas fa-times"></i></button></div>
+            <div class="bg-blue-50 px-6 py-3 border-b flex justify-between shrink-0"><p class="text-xs text-blue-800"><i class="fas fa-info-circle"></i> 변경된 값은 즉시 반영됩니다.</p><div id="admin-save-msg" class="hidden bg-green-500 text-white text-xs px-3 py-1 rounded font-bold">저장되었습니다!</div></div>
+            <div class="p-6 overflow-y-auto flex-grow bg-gray-50 space-y-6">
+                <!-- S26 Ultra -->
+                <div class="bg-white p-4 border rounded-xl shadow-sm">
+                    <h4 class="font-bold text-ibk-accent mb-3 border-b pb-2">1. 갤럭시 S26 울트라</h4>
+                    <div class="grid grid-cols-2 gap-4 text-sm">
+                        <div><label class="text-gray-500 text-xs">출고가</label><input type="text" id="admin-s26u-price" class="w-full border rounded p-2"></div>
+                        <div><label class="text-ibk-accent text-xs font-bold">추가지원금</label><input type="text" id="admin-s26u-support" class="w-full border rounded p-2"></div>
+                        <div><label class="text-gray-800 text-xs font-bold">기기값</label><input type="text" id="admin-s26u-device" class="w-full border rounded p-2"></div>
+                        <div><label class="text-gray-500 text-xs">요금제</label><input type="text" id="admin-s26u-plan" class="w-full border rounded p-2"></div>
+                        <div class="col-span-2 border-t border-dashed my-1"></div>
+                        <div class="col-span-2"><label class="text-blue-600 text-xs font-bold">할인 조건 1</label><input type="text" id="admin-s26u-cond1" class="w-full border rounded p-2 text-xs"></div>
+                        <div class="col-span-2"><label class="text-blue-600 text-xs font-bold">할인 조건 2</label><input type="text" id="admin-s26u-cond2" class="w-full border rounded p-2 text-xs"></div>
+                        <div class="col-span-2"><label class="text-blue-600 text-xs font-bold">할인 조건 3</label><input type="text" id="admin-s26u-cond3" class="w-full border rounded p-2 text-xs"></div>
+                    </div>
+                </div>
+                <!-- S26+ -->
+                <div class="bg-white p-4 border rounded-xl shadow-sm">
+                    <h4 class="font-bold text-ibk-blue mb-3 border-b pb-2">2. 갤럭시 S26+</h4>
+                    <div class="grid grid-cols-2 gap-4 text-sm">
+                        <div><label class="text-gray-500 text-xs">출고가</label><input type="text" id="admin-s26p-price" class="w-full border rounded p-2"></div>
+                        <div><label class="text-ibk-accent text-xs font-bold">추가지원금</label><input type="text" id="admin-s26p-support" class="w-full border rounded p-2"></div>
+                        <div><label class="text-gray-800 text-xs font-bold">기기값</label><input type="text" id="admin-s26p-device" class="w-full border rounded p-2"></div>
+                        <div><label class="text-gray-500 text-xs">요금제</label><input type="text" id="admin-s26p-plan" class="w-full border rounded p-2"></div>
+                        <div class="col-span-2 border-t border-dashed my-1"></div>
+                        <div class="col-span-2"><label class="text-blue-600 text-xs font-bold">할인 조건 1</label><input type="text" id="admin-s26p-cond1" class="w-full border rounded p-2 text-xs"></div>
+                        <div class="col-span-2"><label class="text-blue-600 text-xs font-bold">할인 조건 2</label><input type="text" id="admin-s26p-cond2" class="w-full border rounded p-2 text-xs"></div>
+                        <div class="col-span-2"><label class="text-blue-600 text-xs font-bold">할인 조건 3</label><input type="text" id="admin-s26p-cond3" class="w-full border rounded p-2 text-xs"></div>
+                    </div>
+                </div>
+                <!-- S26 -->
+                <div class="bg-white p-4 border rounded-xl shadow-sm">
+                    <h4 class="font-bold text-ibk-blue mb-3 border-b pb-2">3. 갤럭시 S26</h4>
+                    <div class="grid grid-cols-2 gap-4 text-sm">
+                        <div><label class="text-gray-500 text-xs">출고가</label><input type="text" id="admin-s26-price" class="w-full border rounded p-2"></div>
+                        <div><label class="text-ibk-accent text-xs font-bold">추가지원금</label><input type="text" id="admin-s26-support" class="w-full border rounded p-2"></div>
+                        <div><label class="text-gray-800 text-xs font-bold">기기값</label><input type="text" id="admin-s26-device" class="w-full border rounded p-2"></div>
+                        <div><label class="text-gray-500 text-xs">요금제</label><input type="text" id="admin-s26-plan" class="w-full border rounded p-2"></div>
+                        <div class="col-span-2 border-t border-dashed my-1"></div>
+                        <div class="col-span-2"><label class="text-blue-600 text-xs font-bold">할인 조건 1</label><input type="text" id="admin-s26-cond1" class="w-full border rounded p-2 text-xs"></div>
+                        <div class="col-span-2"><label class="text-blue-600 text-xs font-bold">할인 조건 2</label><input type="text" id="admin-s26-cond2" class="w-full border rounded p-2 text-xs"></div>
+                        <div class="col-span-2"><label class="text-blue-600 text-xs font-bold">할인 조건 3</label><input type="text" id="admin-s26-cond3" class="w-full border rounded p-2 text-xs"></div>
+                    </div>
+                </div>
+                <!-- IP17 -->
+                <div class="bg-white p-4 border rounded-xl shadow-sm">
+                    <h4 class="font-bold text-ibk-blue mb-3 border-b pb-2">4. 아이폰17 프로</h4>
+                    <div class="grid grid-cols-2 gap-4 text-sm">
+                        <div><label class="text-gray-500 text-xs">출고가</label><input type="text" id="admin-ip17-price" class="w-full border rounded p-2"></div>
+                        <div><label class="text-ibk-accent text-xs font-bold">추가지원금</label><input type="text" id="admin-ip17-support" class="w-full border rounded p-2"></div>
+                        <div><label class="text-gray-800 text-xs font-bold">기기값</label><input type="text" id="admin-ip17-device" class="w-full border rounded p-2"></div>
+                        <div><label class="text-gray-500 text-xs">요금제</label><input type="text" id="admin-ip17-plan" class="w-full border rounded p-2"></div>
+                        <div class="col-span-2 border-t border-dashed my-1"></div>
+                        <div class="col-span-2"><label class="text-blue-600 text-xs font-bold">할인 조건 1</label><input type="text" id="admin-ip17-cond1" class="w-full border rounded p-2 text-xs"></div>
+                        <div class="col-span-2"><label class="text-blue-600 text-xs font-bold">할인 조건 2</label><input type="text" id="admin-ip17-cond2" class="w-full border rounded p-2 text-xs"></div>
+                        <div class="col-span-2"><label class="text-blue-600 text-xs font-bold">할인 조건 3</label><input type="text" id="admin-ip17-cond3" class="w-full border rounded p-2 text-xs"></div>
+                    </div>
+                </div>
+                <!-- Kids -->
+                <div class="bg-white p-4 border rounded-xl shadow-sm">
+                    <h4 class="font-bold text-ibk-blue mb-3 border-b pb-2">5. 무너키즈폰</h4>
+                    <div class="grid grid-cols-2 gap-4 text-sm">
+                        <div><label class="text-gray-500 text-xs">출고가</label><input type="text" id="admin-kids-price" class="w-full border rounded p-2"></div>
+                        <div><label class="text-ibk-accent text-xs font-bold">추가지원금</label><input type="text" id="admin-kids-support" class="w-full border rounded p-2"></div>
+                        <div><label class="text-gray-800 text-xs font-bold">기기값</label><input type="text" id="admin-kids-device" class="w-full border rounded p-2"></div>
+                        <div><label class="text-gray-500 text-xs">요금제</label><input type="text" id="admin-kids-plan" class="w-full border rounded p-2"></div>
+                        <div class="col-span-2 border-t border-dashed my-1"></div>
+                        <div class="col-span-2"><label class="text-blue-600 text-xs font-bold">할인 조건 1</label><input type="text" id="admin-kids-cond1" class="w-full border rounded p-2 text-xs"></div>
+                        <div class="col-span-2"><label class="text-blue-600 text-xs font-bold">할인 조건 2</label><input type="text" id="admin-kids-cond2" class="w-full border rounded p-2 text-xs"></div>
+                        <div class="col-span-2"><label class="text-blue-600 text-xs font-bold">할인 조건 3</label><input type="text" id="admin-kids-cond3" class="w-full border rounded p-2 text-xs"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white p-4 border-t flex gap-3 shrink-0">
+                <button onclick="closeAdminModal()" class="flex-1 py-3 bg-gray-200 rounded-xl font-bold hover:bg-gray-300">취소 닫기</button>
+                <button onclick="saveAdminData()" class="flex-1 py-3 bg-ibk-accent text-white rounded-xl font-bold hover:bg-ibk-hover shadow-lg">Firebase에 영구 저장하기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- [JavaScript] -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBgRNVoaJdInBYuUojTYWI34lGOi5Cxe0g",
+            authDomain: "hanbit-agcft.firebaseapp.com",
+            projectId: "hanbit-agcft",
+            storageBucket: "hanbit-agcft.firebasestorage.app",
+            messagingSenderId: "765948743764",
+            appId: "1:765948743764:web:d870382bb2142be3009dc1",
+            measurementId: "G-79WSKK8KFR"
+        };
+        const appId = 'hanbit-agcft-v1';
+        
+        let app, auth, db;
+        
+        // 공통 할인 조건 기본값 세팅
+        const defaultConds = {
+            cond1: "요금제 6개월 유지",
+            cond2: "부가 서비스 3개월 유지_부가 서비스명, 월 1,234원",
+            cond3: "보험 서비스 3개월 유지_보험 서비스명, 월 1,234원"
+        };
+
+        window.deviceData = {
+            s26u: { price: "1,698,400원", support: "500,000원", device: "1,198,400원", plan: "85,000원", ...defaultConds },
+            s26p: { price: "1,353,000원", support: "353,000원", device: "1,000,000원", plan: "85,000원", ...defaultConds },
+            s26: { price: "1,155,000원", support: "155,000원", device: "1,000,000원", plan: "61,000원", ...defaultConds },
+            ip17: { price: "1,550,000원", support: "250,000원", device: "1,300,000원", plan: "85,000원", ...defaultConds },
+            kids: { price: "319,000원", support: "319,000원", device: "0원", plan: "29,000원", ...defaultConds }
+        };
+
+        try {
+            app = initializeApp(firebaseConfig);
+            auth = getAuth(app);
+            db = getFirestore(app, "hanbit0");
+            
+            const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'prices', 'current');
+            
+            onSnapshot(docRef, (snap) => {
+                if(snap.exists()){
+                    window.deviceData = { ...window.deviceData, ...snap.data() };
+                    window.renderDevices();
+                }
+            }, (error) => {
+                console.warn("Firestore 실시간 연동 (읽기):", error.message);
+            });
+
+        } catch(e) { console.error("Firebase 초기화 에러:", e); }
+
+        window.renderDevices = function() {
+            try {
+                // S26 Ultra
+                document.getElementById('val-s26u-price').innerText = window.deviceData.s26u.price;
+                document.getElementById('val-s26u-support').innerText = window.deviceData.s26u.support;
+                document.getElementById('val-s26u-device').innerText = window.deviceData.s26u.device;
+                document.getElementById('val-s26u-plan').innerText = window.deviceData.s26u.plan;
+                document.getElementById('val-s26u-cond1').innerText = window.deviceData.s26u.cond1;
+                document.getElementById('val-s26u-cond2').innerText = window.deviceData.s26u.cond2;
+                document.getElementById('val-s26u-cond3').innerText = window.deviceData.s26u.cond3;
+
+                // S26+
+                document.getElementById('val-s26p-price').innerText = window.deviceData.s26p.price;
+                document.getElementById('val-s26p-support').innerText = window.deviceData.s26p.support;
+                document.getElementById('val-s26p-device').innerText = window.deviceData.s26p.device;
+                document.getElementById('val-s26p-plan').innerText = window.deviceData.s26p.plan;
+                document.getElementById('val-s26p-cond1').innerText = window.deviceData.s26p.cond1;
+                document.getElementById('val-s26p-cond2').innerText = window.deviceData.s26p.cond2;
+                document.getElementById('val-s26p-cond3').innerText = window.deviceData.s26p.cond3;
+
+                // S26
+                document.getElementById('val-s26-price').innerText = window.deviceData.s26.price;
+                document.getElementById('val-s26-support').innerText = window.deviceData.s26.support;
+                document.getElementById('val-s26-device').innerText = window.deviceData.s26.device;
+                document.getElementById('val-s26-plan').innerText = window.deviceData.s26.plan;
+                document.getElementById('val-s26-cond1').innerText = window.deviceData.s26.cond1;
+                document.getElementById('val-s26-cond2').innerText = window.deviceData.s26.cond2;
+                document.getElementById('val-s26-cond3').innerText = window.deviceData.s26.cond3;
+
+                // IP17
+                document.getElementById('val-ip17-price').innerText = window.deviceData.ip17.price;
+                document.getElementById('val-ip17-support').innerText = window.deviceData.ip17.support;
+                document.getElementById('val-ip17-device').innerText = window.deviceData.ip17.device;
+                document.getElementById('val-ip17-plan').innerText = window.deviceData.ip17.plan;
+                document.getElementById('val-ip17-cond1').innerText = window.deviceData.ip17.cond1;
+                document.getElementById('val-ip17-cond2').innerText = window.deviceData.ip17.cond2;
+                document.getElementById('val-ip17-cond3').innerText = window.deviceData.ip17.cond3;
+
+                // Kids
+                document.getElementById('val-kids-price').innerText = window.deviceData.kids.price;
+                document.getElementById('val-kids-support').innerText = window.deviceData.kids.support;
+                document.getElementById('val-kids-device').innerText = window.deviceData.kids.device;
+                document.getElementById('val-kids-plan').innerText = window.deviceData.kids.plan;
+                document.getElementById('val-kids-cond1').innerText = window.deviceData.kids.cond1;
+                document.getElementById('val-kids-cond2').innerText = window.deviceData.kids.cond2;
+                document.getElementById('val-kids-cond3').innerText = window.deviceData.kids.cond3;
+            } catch(e){}
+        };
+        
+        window.submitForm = function(e) {
+            e.preventDefault();
+            const time = document.getElementById('timeSelect').value;
+            const carrier = document.querySelector('input[name="carrier"]:checked').value;
+            const msg = `[IBK기업은행 임직원 특판 상담신청]\n이름: ${document.getElementById('userName').value}\n연락처: ${document.getElementById('userPhone').value}\n통신사: ${carrier}\n기종: ${document.getElementById('modelSelect').value}\n시간: ${time}`;
+            const t = document.createElement("textarea"); t.value = msg; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t);
+            window.location.href = "http://pf.kakao.com/_rExbYG/chat";
+        };
+
+        window.openPasswordModal = function() { 
+            document.getElementById('passwordModal').classList.remove('hidden'); 
+            document.getElementById('passwordErrorMsg').classList.add('hidden');
+            setTimeout(() => document.getElementById('adminEmailInput').focus(), 100);
+        };
+        window.closePasswordModal = function() { document.getElementById('passwordModal').classList.add('hidden'); };
+        
+        window.checkAdminPassword = async function() {
+            const email = document.getElementById('adminEmailInput').value;
+            const pwd = document.getElementById('adminPasswordInput').value;
+            
+            if(!email || !pwd) {
+                const errMsg = document.getElementById('passwordErrorMsg');
+                errMsg.innerText = "이메일과 비밀번호를 모두 입력해주세요.";
+                errMsg.classList.remove('hidden');
+                return;
+            }
+
+            try {
+                await signInWithEmailAndPassword(auth, email, pwd);
+                alert("✅ 관리자 로그인 성공!\n이제 데이터 정정 및 저장이 가능합니다.");
+                window.closePasswordModal();
+                
+                // 관리자 모달에 현재 데이터 채워넣기
+                // S26U
+                document.getElementById('admin-s26u-price').value = window.deviceData.s26u.price;
+                document.getElementById('admin-s26u-support').value = window.deviceData.s26u.support;
+                document.getElementById('admin-s26u-device').value = window.deviceData.s26u.device;
+                document.getElementById('admin-s26u-plan').value = window.deviceData.s26u.plan;
+                document.getElementById('admin-s26u-cond1').value = window.deviceData.s26u.cond1;
+                document.getElementById('admin-s26u-cond2').value = window.deviceData.s26u.cond2;
+                document.getElementById('admin-s26u-cond3').value = window.deviceData.s26u.cond3;
+
+                // S26P
+                document.getElementById('admin-s26p-price').value = window.deviceData.s26p.price;
+                document.getElementById('admin-s26p-support').value = window.deviceData.s26p.support;
+                document.getElementById('admin-s26p-device').value = window.deviceData.s26p.device;
+                document.getElementById('admin-s26p-plan').value = window.deviceData.s26p.plan;
+                document.getElementById('admin-s26p-cond1').value = window.deviceData.s26p.cond1;
+                document.getElementById('admin-s26p-cond2').value = window.deviceData.s26p.cond2;
+                document.getElementById('admin-s26p-cond3').value = window.deviceData.s26p.cond3;
+
+                // S26
+                document.getElementById('admin-s26-price').value = window.deviceData.s26.price;
+                document.getElementById('admin-s26-support').value = window.deviceData.s26.support;
+                document.getElementById('admin-s26-device').value = window.deviceData.s26.device;
+                document.getElementById('admin-s26-plan').value = window.deviceData.s26.plan;
+                document.getElementById('admin-s26-cond1').value = window.deviceData.s26.cond1;
+                document.getElementById('admin-s26-cond2').value = window.deviceData.s26.cond2;
+                document.getElementById('admin-s26-cond3').value = window.deviceData.s26.cond3;
+
+                // IP17
+                document.getElementById('admin-ip17-price').value = window.deviceData.ip17.price;
+                document.getElementById('admin-ip17-support').value = window.deviceData.ip17.support;
+                document.getElementById('admin-ip17-device').value = window.deviceData.ip17.device;
+                document.getElementById('admin-ip17-plan').value = window.deviceData.ip17.plan;
+                document.getElementById('admin-ip17-cond1').value = window.deviceData.ip17.cond1;
+                document.getElementById('admin-ip17-cond2').value = window.deviceData.ip17.cond2;
+                document.getElementById('admin-ip17-cond3').value = window.deviceData.ip17.cond3;
+
+                // Kids
+                document.getElementById('admin-kids-price').value = window.deviceData.kids.price;
+                document.getElementById('admin-kids-support').value = window.deviceData.kids.support;
+                document.getElementById('admin-kids-device').value = window.deviceData.kids.device;
+                document.getElementById('admin-kids-plan').value = window.deviceData.kids.plan;
+                document.getElementById('admin-kids-cond1').value = window.deviceData.kids.cond1;
+                document.getElementById('admin-kids-cond2').value = window.deviceData.kids.cond2;
+                document.getElementById('admin-kids-cond3').value = window.deviceData.kids.cond3;
+                
+                document.getElementById('adminModal').classList.remove('hidden'); 
+            } catch (error) {
+                console.error("로그인 에러:", error);
+                const errMsg = document.getElementById('passwordErrorMsg');
+                errMsg.innerText = "로그인 실패: 이메일이나 비밀번호가 잘못되었습니다. (" + error.message + ")";
+                errMsg.classList.remove('hidden'); 
+            }
+        };
+
+        window.closeAdminModal = function() { document.getElementById('adminModal').classList.add('hidden'); };
+        
+        // 데이터 영구 저장 로직
+        window.saveAdminData = async function() {
+            // S26U
+            window.deviceData.s26u.price = document.getElementById('admin-s26u-price').value;
+            window.deviceData.s26u.support = document.getElementById('admin-s26u-support').value;
+            window.deviceData.s26u.device = document.getElementById('admin-s26u-device').value;
+            window.deviceData.s26u.plan = document.getElementById('admin-s26u-plan').value;
+            window.deviceData.s26u.cond1 = document.getElementById('admin-s26u-cond1').value;
+            window.deviceData.s26u.cond2 = document.getElementById('admin-s26u-cond2').value;
+            window.deviceData.s26u.cond3 = document.getElementById('admin-s26u-cond3').value;
+
+            // S26P
+            window.deviceData.s26p.price = document.getElementById('admin-s26p-price').value;
+            window.deviceData.s26p.support = document.getElementById('admin-s26p-support').value;
+            window.deviceData.s26p.device = document.getElementById('admin-s26p-device').value;
+            window.deviceData.s26p.plan = document.getElementById('admin-s26p-plan').value;
+            window.deviceData.s26p.cond1 = document.getElementById('admin-s26p-cond1').value;
+            window.deviceData.s26p.cond2 = document.getElementById('admin-s26p-cond2').value;
+            window.deviceData.s26p.cond3 = document.getElementById('admin-s26p-cond3').value;
+
+            // S26
+            window.deviceData.s26.price = document.getElementById('admin-s26-price').value;
+            window.deviceData.s26.support = document.getElementById('admin-s26-support').value;
+            window.deviceData.s26.device = document.getElementById('admin-s26-device').value;
+            window.deviceData.s26.plan = document.getElementById('admin-s26-plan').value;
+            window.deviceData.s26.cond1 = document.getElementById('admin-s26-cond1').value;
+            window.deviceData.s26.cond2 = document.getElementById('admin-s26-cond2').value;
+            window.deviceData.s26.cond3 = document.getElementById('admin-s26-cond3').value;
+
+            // IP17
+            window.deviceData.ip17.price = document.getElementById('admin-ip17-price').value;
+            window.deviceData.ip17.support = document.getElementById('admin-ip17-support').value;
+            window.deviceData.ip17.device = document.getElementById('admin-ip17-device').value;
+            window.deviceData.ip17.plan = document.getElementById('admin-ip17-plan').value;
+            window.deviceData.ip17.cond1 = document.getElementById('admin-ip17-cond1').value;
+            window.deviceData.ip17.cond2 = document.getElementById('admin-ip17-cond2').value;
+            window.deviceData.ip17.cond3 = document.getElementById('admin-ip17-cond3').value;
+
+            // Kids
+            window.deviceData.kids.price = document.getElementById('admin-kids-price').value;
+            window.deviceData.kids.support = document.getElementById('admin-kids-support').value;
+            window.deviceData.kids.device = document.getElementById('admin-kids-device').value;
+            window.deviceData.kids.plan = document.getElementById('admin-kids-plan').value;
+            window.deviceData.kids.cond1 = document.getElementById('admin-kids-cond1').value;
+            window.deviceData.kids.cond2 = document.getElementById('admin-kids-cond2').value;
+            window.deviceData.kids.cond3 = document.getElementById('admin-kids-cond3').value;
+            
+            window.renderDevices();
+
+            if (auth && auth.currentUser) {
+                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'prices', 'current');
+                try {
+                    await setDoc(docRef, window.deviceData);
+                    const msg = document.getElementById('admin-save-msg');
+                    msg.classList.remove('hidden');
+                    alert("✅ 요금 데이터가 성공적으로 클라우드에 영구 저장되었습니다!");
+                    setTimeout(() => { msg.classList.add('hidden'); window.closeAdminModal(); }, 1500);
+                } catch(e) { 
+                    alert("❌ 데이터베이스 저장 실패!\n원인: " + e.message);
+                    console.error("Firebase Save Error:", e); 
+                }
+            } else {
+                alert("❌ 저장 권한이 없습니다! 다시 로그인해 주세요.");
+            }
+        };
+
+        window.openModal = function(m) { 
+            document.getElementById('consultModal').classList.remove('hidden'); 
+            if(m) document.getElementById('modelSelect').value = m;
+        };
+        window.closeModal = function() { document.getElementById('consultModal').classList.add('hidden'); };
+        
+        document.addEventListener("DOMContentLoaded", window.renderDevices);
+    </script>
+</body>
+</html>
