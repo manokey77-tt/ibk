@@ -269,7 +269,6 @@
             </div>
             <div class="flex flex-col gap-3 w-full md:w-auto">
                 <a href="http://pf.kakao.com/_rExbYG/chat" target="_blank" class="bg-yellow-400 text-yellow-900 font-bold py-3 px-6 rounded-lg text-center hover:bg-yellow-500 transition-colors flex items-center justify-center gap-2"><i class="fas fa-comment"></i> 카카오톡 채널 상담</a>
-                <!-- 매장 위치 링크는 여기에 수정하세요 -->
                 <a href="https://naver.me/GSc1O9Tw" target="_blank" class="bg-gray-800 text-white border border-gray-700 font-medium py-3 px-6 rounded-lg text-center hover:bg-gray-700 transition-colors flex items-center justify-center gap-2"><i class="fas fa-map-marker-alt"></i> 매장 위치 보기</a>
                 <button onclick="openPasswordModal()" class="bg-gray-700 text-gray-300 font-medium py-3 px-6 rounded-lg text-center hover:bg-gray-600 transition-colors flex items-center justify-center gap-2"><i class="fas fa-cog"></i> 요금 관리(관리자용)</button>
             </div>
@@ -456,6 +455,8 @@
         try {
             app = initializeApp(firebaseConfig);
             auth = getAuth(app);
+            
+            // 🔥 수정된 부분: (default) 데이터베이스를 바라보도록 "hanbit0"을 삭제했습니다.
             db = getFirestore(app);
             
             const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'prices', 'current');
@@ -684,6 +685,4 @@
         document.addEventListener("DOMContentLoaded", window.renderDevices);
     </script>
 </body>
-
 </html>
-
