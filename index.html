@@ -426,12 +426,12 @@
         import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const firebaseConfig = {
-            apiKey: "AIzaSyBgRNVoaJdInBYuUojTYWI34lGOi5Cxe0g",
+            apiKey: "AIzaSyAdEM0zv3Sa5U_NSYxgXtJoVVuoD_FOuQs",
             authDomain: "hanbit-agcft.firebaseapp.com",
             projectId: "hanbit-agcft",
             storageBucket: "hanbit-agcft.firebasestorage.app",
             messagingSenderId: "765948743764",
-            appId: "1:765948743764:web:d870382bb2142be3009dc1",
+            appId: "1:733575247646:web:6c6718a7b2b616bce8fb0f",
             measurementId: "G-79WSKK8KFR"
         };
         const appId = 'hanbit-agcft-v1';
@@ -456,7 +456,7 @@
         try {
             app = initializeApp(firebaseConfig);
             auth = getAuth(app);
-            db = getFirestore(app, "hanbit0");
+            db = getFirestore(app);
             
             const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'prices', 'current');
             
@@ -684,4 +684,5 @@
         document.addEventListener("DOMContentLoaded", window.renderDevices);
     </script>
 </body>
+
 </html>
