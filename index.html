@@ -17,7 +17,8 @@
                     colors: {
                         'ibk-blue': '#00489A',     // IBK기업은행 메인 다크블루
                         'ibk-accent': '#009CDE',   // IBK기업은행 포인트 라이트블루
-                        'ibk-hover': '#0082ba',    // 호버 상태 컬러
+                        'ibk-hover': '#003675',    // 호버 상태 컬러 (더 어두운 블루)
+                        'ibk-light': '#E6F0FA',    // 아주 밝은 블루 배경
                         'gray-bg': '#f8f9fa'
                     },
                     fontFamily: {
@@ -50,33 +51,33 @@
 </head>
 <body class="bg-gray-bg text-gray-800 antialiased overflow-x-hidden">
     <!-- BEGIN: HeroBanner -->
-    <header class="relative bg-navy text-white pt-16 pb-14 px-6 text-center overflow-hidden" data-purpose="main-hero">
+    <header class="relative bg-ibk-blue text-white pt-16 pb-14 px-6 text-center overflow-hidden" data-purpose="main-hero">
         <div class="absolute inset-0 bg-opacity-40 bg-[url('mainbanner.jpg')] bg-cover bg-center"></div>
-        <div class="absolute inset-0 bg-gradient-to-b from-navy/90 via-navy/80 to-navy"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-ibk-blue/95 via-ibk-blue/90 to-ibk-blue"></div>
         <div class="relative z-10 max-w-lg mx-auto">
-            <span class="inline-block py-1.5 px-4 rounded-full bg-magenta text-xs font-bold mb-4 animate-pulse uppercase tracking-wider">IBK기업은행임직원 단독 혜택</span>
-            <h1 class="text-2xl sm:text-3xl font-black mb-4 leading-tight tracking-tighter">IBK기업은행 임직원 한정!<br/><span class="text-magenta">LG유플러스 통신비 파격 절감</span></h1>
-            <p class="text-sm sm:text-base text-gray-300 mb-8 font-medium">대한민국 경제의 든든한 동반자, IBK기업은행 임직원 여러분을 위한 특별한 혜택을 확인하세요.</p>
-            <button class="w-full sm:w-auto bg-magenta hover:bg-magenta-hover text-white font-bold py-4 px-10 rounded-full text-lg shadow-2xl transition-all transform active:scale-95" onclick="openModal()">단독 시크릿 혜택 신청하기</button>
+            <span class="inline-block py-1.5 px-4 rounded-full bg-ibk-accent text-white text-xs font-bold mb-4 animate-pulse uppercase tracking-wider">IBK기업은행 임직원 단독 혜택</span>
+            <h1 class="text-2xl sm:text-3xl font-black mb-4 leading-tight tracking-tighter">IBK기업은행 임직원 한정!<br/><span class="text-yellow-300">LG유플러스 통신비 파격 절감</span></h1>
+            <p class="text-sm sm:text-base text-gray-200 mb-8 font-medium">대한민국 경제의 든든한 동반자, IBK기업은행 임직원 여러분을 위한 특별한 혜택을 확인하세요.</p>
+            <button class="w-full sm:w-auto bg-ibk-accent hover:bg-blue-400 text-white font-bold py-4 px-10 rounded-full text-lg shadow-2xl transition-all transform active:scale-95" onclick="openModal()">단독 시크릿 혜택 신청하기</button>
         </div>
     </header>
     <!-- END: HeroBanner -->
 
     <!-- BEGIN: PartnerIntro -->
     <section class="relative z-20 -mt-6 mx-4 max-w-2xl sm:mx-auto bg-white rounded-3xl shadow-xl p-6 border border-gray-100" data-purpose="partner-info">
-        <div class="text-center mb-6"><h2 class="text-lg font-bold text-navy">믿을 수 있는 특판 파트너, <span class="text-magenta">한빛컴퍼니</span></h2></div>
+        <div class="text-center mb-6"><h2 class="text-lg font-bold text-gray-800">믿을 수 있는 특판 파트너, <span class="text-ibk-blue">한빛컴퍼니</span></h2></div>
         <div class="flex overflow-x-auto no-scrollbar gap-4 snap-x snap-mandatory">
             <div class="min-w-[80%] sm:min-w-[30%] snap-center p-4 bg-gray-50 rounded-2xl text-center">
-                <div class="w-12 h-12 bg-blue-100 text-navy rounded-full flex items-center justify-center mx-auto mb-3 text-xl"><i class="fas fa-award"></i></div>
-                <h3 class="font-bold text-sm mb-1">10년의 노하우</h3><p class="text-gray-500 text-[11px] leading-tight">검증된 안정성과 탄탄한 고객 관리</p>
+                <div class="w-12 h-12 bg-blue-50 text-ibk-blue rounded-full flex items-center justify-center mx-auto mb-3 text-xl"><i class="fas fa-award"></i></div>
+                <h3 class="font-bold text-sm mb-1">10년의 노하우</h3><p class="text-gray-500 text-xs leading-tight">검증된 안정성과 탄탄한 고객 관리</p>
             </div>
-            <div class="min-w-[80%] sm:min-w-[30%] snap-center p-4 bg-magenta/5 rounded-2xl text-center border border-magenta/10">
-                <div class="w-12 h-12 bg-magenta text-white rounded-full flex items-center justify-center mx-auto mb-3 text-xl"><i class="fas fa-store"></i></div>
-                <h3 class="font-bold text-sm mb-1 text-magenta">대구/경북 11개 직영</h3><p class="text-gray-500 text-[11px] leading-tight">빠르고 편리한 오프라인 CS 지원</p>
+            <div class="min-w-[80%] sm:min-w-[30%] snap-center p-4 bg-ibk-light rounded-2xl text-center border border-ibk-accent/20">
+                <div class="w-12 h-12 bg-ibk-accent text-white rounded-full flex items-center justify-center mx-auto mb-3 text-xl"><i class="fas fa-store"></i></div>
+                <h3 class="font-bold text-sm mb-1 text-ibk-blue">대구/경북 11개 직영</h3><p class="text-gray-600 text-xs leading-tight">빠르고 편리한 오프라인 CS 지원</p>
             </div>
             <div class="min-w-[80%] sm:min-w-[30%] snap-center p-4 bg-gray-50 rounded-2xl text-center">
-                <div class="w-12 h-12 bg-blue-100 text-navy rounded-full flex items-center justify-center mx-auto mb-3 text-xl"><i class="fas fa-handshake"></i></div>
-                <h3 class="font-bold text-sm mb-1">LGU+ 공식 대리점</h3><p class="text-gray-500 text-[11px] leading-tight">IBK기업은행 임직원 전담팀</p>
+                <div class="w-12 h-12 bg-blue-50 text-ibk-blue rounded-full flex items-center justify-center mx-auto mb-3 text-xl"><i class="fas fa-handshake"></i></div>
+                <h3 class="font-bold text-sm mb-1">LGU+ 공식 대리점</h3><p class="text-gray-500 text-xs leading-tight">IBK기업은행 임직원 전담팀</p>
             </div>
         </div>
     </section>
@@ -84,22 +85,22 @@
 
     <!-- BEGIN: CashBenefitSection -->
     <section class="py-10 px-4 max-w-2xl mx-auto" data-purpose="cash-offer">
-        <div class="bg-magenta rounded-t-3xl p-5 text-center shadow-lg border-b-4 border-yellow-300">
-            <h2 class="text-xl sm:text-2xl font-black text-white tracking-tighter">쓰던 폰 그대로 <span class="text-yellow-300">110만원 받기!</span></h2>
+        <div class="bg-ibk-blue rounded-t-3xl p-5 text-center shadow-lg border-b-4 border-yellow-400">
+            <h2 class="text-xl sm:text-2xl font-black text-white tracking-tighter">쓰던 폰 그대로 <span class="text-yellow-400">110만원 받기!</span></h2>
         </div>
         <div class="bg-white rounded-b-3xl shadow-xl p-6 text-center border border-gray-100">
-            <h3 class="text-base font-bold text-navy mb-6">휴대폰 구매 없이 현금 지원과 요금 할인까지!</h3>
+            <h3 class="text-base font-bold text-gray-800 mb-6">휴대폰 구매 없이 현금 지원과 요금 할인까지!</h3>
             <div class="grid grid-cols-1 gap-3 mb-8">
                 <div class="bg-blue-50 border border-blue-100 rounded-2xl p-4 flex items-center gap-4">
-                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-blue-600 shadow-sm text-xl shrink-0"><i class="fas fa-sim-card"></i></div>
-                    <div class="text-left"><p class="text-xs text-gray-500 font-bold">인터넷 + TV 가입 시</p><p class="text-lg font-black text-magenta">최대 110만원 제공</p></div>
+                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-ibk-blue shadow-sm text-xl shrink-0"><i class="fas fa-sim-card"></i></div>
+                    <div class="text-left"><p class="text-xs text-gray-600 font-bold">인터넷 + TV 가입 시</p><p class="text-lg font-black text-ibk-blue">최대 110만원 제공</p></div>
                 </div>
-                <div class="bg-pink-50 border border-pink-100 rounded-2xl p-4 flex items-center gap-4">
-                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-magenta shadow-sm text-xl shrink-0"><i class="fas fa-users"></i></div>
-                    <div class="text-left"><p class="text-xs text-gray-500 font-bold">가족 추가 유심 이동 시</p><p class="text-sm font-bold text-gray-800">현금 <span class="text-magenta">각 15만원</span> + 요금할인</p></div>
+                <div class="bg-ibk-light/50 border border-ibk-accent/20 rounded-2xl p-4 flex items-center gap-4">
+                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-ibk-accent shadow-sm text-xl shrink-0"><i class="fas fa-users"></i></div>
+                    <div class="text-left"><p class="text-xs text-gray-600 font-bold">가족 추가 유심 이동 시</p><p class="text-sm font-bold text-gray-800">현금 <span class="text-ibk-blue">각 15만원</span> + 요금할인</p></div>
                 </div>
             </div>
-            <button class="w-full bg-navy text-white font-bold py-4 rounded-xl shadow-lg hover:bg-gray-800 transition-colors" onclick="openModal('단말기 없이 요금할인/결합')">특별 현금 지원 상담하기</button>
+            <button class="w-full bg-ibk-blue text-white font-bold py-4 rounded-xl shadow-lg hover:bg-ibk-hover transition-colors" onclick="openModal('단말기 없이 요금할인/결합')">특별 현금 지원 상담하기</button>
         </div>
     </section>
     <!-- END: CashBenefitSection -->
@@ -107,8 +108,8 @@
     <!-- BEGIN: MainDeviceSection -->
     <section class="py-10 px-4 max-w-2xl mx-auto" data-purpose="premium-device">
         <div class="text-center mb-6">
-            <h2 class="text-sm font-bold text-gray-500 mb-1">IBK기업은행 임직원이 가장 많이 선택하는 프리미엄</h2>
-            <p class="text-2xl font-black text-navy tracking-tight">갤럭시 S26 울트라</p>
+            <h2 class="text-sm font-bold text-gray-600 mb-1">IBK기업은행 임직원이 가장 많이 선택하는 프리미엄</h2>
+            <p class="text-2xl font-black text-ibk-blue tracking-tight">갤럭시 S26 울트라</p>
         </div>
         <div class="bg-white rounded-3xl shadow-xl overflow-hidden flex border border-gray-100">
             <div class="w-[35%] bg-gray-50 flex items-center justify-center p-4 border-r border-gray-100">
@@ -116,25 +117,24 @@
             </div>
             <div class="w-[65%] p-5 flex flex-col justify-center">
                 <div class="space-y-2 border-b border-dashed border-gray-200 pb-3 mb-3">
-                    <div class="flex justify-between text-xs"><span class="text-gray-400">출고가</span><span class="line-through text-gray-400" id="val-s26u-price">1,698,400원</span></div>
-                    <div class="flex justify-between text-xs"><span class="text-magenta font-bold">추가지원금</span><span class="text-magenta font-bold" id="val-s26u-support">- 500,000원</span></div>
-                    <div class="flex justify-between text-sm"><span class="font-bold">최종 기기값</span><span class="font-black text-navy" id="val-s26u-device">1,198,400원</span></div>
+                    <div class="flex justify-between text-xs"><span class="text-gray-500">출고가</span><span class="line-through text-gray-500" id="val-s26u-price">1,698,400원</span></div>
+                    <div class="flex justify-between text-xs"><span class="text-ibk-blue font-bold">추가지원금</span><span class="text-ibk-blue font-bold" id="val-s26u-support">- 500,000원</span></div>
+                    <div class="flex justify-between text-sm"><span class="font-bold text-gray-800">최종 기기값</span><span class="font-black text-gray-900" id="val-s26u-device">1,198,400원</span></div>
                 </div>
                 <div class="text-right">
-                    <p class="text-[10px] text-blue-500 font-bold" id="val-s26u-discount">선택약정 25%할인</p>
-                    <p class="text-lg font-black text-magenta" id="val-s26u-plan-disc">월 63,750원</p>
-                    <p class="text-[9px] text-gray-400" id="val-s26u-plan">(85요금제 기준)</p>
+                    <p class="text-[11px] text-ibk-accent font-bold" id="val-s26u-discount">선택약정 25%할인</p>
+                    <p class="text-lg font-black text-ibk-blue" id="val-s26u-plan-disc">월 63,750원</p>
+                    <p class="text-[11px] text-gray-500 font-medium" id="val-s26u-plan">(85요금제 기준)</p>
                 </div>
-                <!-- 할인 조건 추가 -->
-                <div class="bg-blue-50 p-3 rounded-xl border border-blue-100 mt-3 text-[11px] text-gray-700">
-                    <p class="font-bold text-navy mb-1.5"><i class="fas fa-check text-blue-500"></i> 할인 조건</p>
+                <div class="bg-ibk-light/60 p-3 rounded-xl border border-ibk-blue/10 mt-3 text-xs text-gray-800">
+                    <p class="font-bold text-ibk-blue mb-1.5"><i class="fas fa-check text-ibk-accent"></i> 할인 조건</p>
                     <ul class="list-decimal pl-4 space-y-1 font-medium">
                         <li id="val-s26u-cond1" class="truncate">요금제 6개월 유지</li>
                         <li id="val-s26u-cond2" class="truncate">부가 서비스 3개월 유지</li>
                         <li id="val-s26u-cond3" class="truncate">보험 서비스 3개월 유지</li>
                     </ul>
                 </div>
-                <button class="mt-4 w-full py-2.5 bg-navy text-white text-xs font-bold rounded-lg shadow-md" onclick="openModal('갤럭시 S26 울트라')">상세 상담받기</button>
+                <button class="mt-4 w-full py-2.5 bg-ibk-blue text-white text-xs font-bold rounded-lg shadow-md hover:bg-ibk-hover transition-colors" onclick="openModal('갤럭시 S26 울트라')">상세 상담받기</button>
             </div>
         </div>
     </section>
@@ -142,8 +142,9 @@
 
     <!-- BEGIN: RecommendationGrid -->
     <section class="py-10 px-4 max-w-2xl mx-auto" data-purpose="device-grid">
-        <h2 class="text-center text-lg font-black text-navy mb-8">맞춤형 특별 지원 라인업</h2>
+        <h2 class="text-center text-lg font-black text-gray-800 mb-8">맞춤형 특별 지원 라인업</h2>
         <div class="grid grid-cols-1 gap-4">
+            
             <!-- S26+ Item -->
             <div class="bg-white rounded-2xl shadow-md overflow-hidden flex border border-gray-100">
                 <div class="w-[30%] bg-gray-50 flex items-center justify-center p-3">
@@ -151,28 +152,27 @@
                 </div>
                 <div class="w-[70%] p-4 flex flex-col justify-between">
                     <div>
-                        <div class="flex justify-between items-start mb-2"><h3 class="font-bold text-sm">갤럭시 S26+</h3><span class="bg-blue-100 text-blue-600 text-[10px] px-2 py-0.5 rounded-full font-bold">인기</span></div>
+                        <div class="flex justify-between items-start mb-2"><h3 class="font-bold text-sm text-gray-900">갤럭시 S26+</h3><span class="bg-ibk-light text-ibk-blue text-[10px] px-2 py-0.5 rounded-full font-bold">인기</span></div>
                         <div class="space-y-1.5 border-b border-dashed border-gray-200 pb-2 mb-2">
-                            <div class="flex justify-between text-[10px]"><span class="text-gray-400">출고가</span><span class="line-through text-gray-400" id="val-s26p-price">1,353,000원</span></div>
-                            <div class="flex justify-between text-[10px]"><span class="text-magenta font-bold">추가지원금</span><span class="text-magenta font-bold" id="val-s26p-support">- 353,000원</span></div>
-                            <div class="flex justify-between text-[11px]"><span class="font-bold text-gray-700">최종 기기값</span><span class="font-black text-navy" id="val-s26p-device">1,000,000원</span></div>
+                            <div class="flex justify-between text-xs"><span class="text-gray-500">출고가</span><span class="line-through text-gray-500" id="val-s26p-price">1,353,000원</span></div>
+                            <div class="flex justify-between text-xs"><span class="text-ibk-blue font-bold">추가지원금</span><span class="text-ibk-blue font-bold" id="val-s26p-support">- 353,000원</span></div>
+                            <div class="flex justify-between text-xs"><span class="font-bold text-gray-800">최종 기기값</span><span class="font-black text-gray-900" id="val-s26p-device">1,000,000원</span></div>
                         </div>
                         <div class="text-right mb-3">
-                            <p class="text-[9px] text-blue-500 font-bold" id="val-s26p-discount">선택약정 25%할인</p>
-                            <p class="text-base font-black text-magenta" id="val-s26p-plan-disc">월 63,750원</p>
-                            <p class="text-[8px] text-gray-400" id="val-s26p-plan">(85요금제 기준)</p>
+                            <p class="text-[10px] text-ibk-accent font-bold" id="val-s26p-discount">선택약정 25%할인</p>
+                            <p class="text-base font-black text-ibk-blue" id="val-s26p-plan-disc">월 63,750원</p>
+                            <p class="text-[10px] text-gray-500 font-medium" id="val-s26p-plan">(85요금제 기준)</p>
                         </div>
-                        <!-- 할인 조건 추가 -->
-                        <div class="bg-blue-50 p-2 rounded-lg border border-blue-100 mb-2 text-[10px] text-gray-700">
-                            <p class="font-bold text-navy mb-1"><i class="fas fa-check text-blue-500"></i> 할인 조건</p>
-                            <ul class="list-decimal pl-3.5 space-y-0.5">
+                        <div class="bg-ibk-light/60 p-2 rounded-lg border border-ibk-blue/10 mb-2 text-[11px] text-gray-800">
+                            <p class="font-bold text-ibk-blue mb-1"><i class="fas fa-check text-ibk-accent"></i> 할인 조건</p>
+                            <ul class="list-decimal pl-3.5 space-y-0.5 font-medium">
                                 <li id="val-s26p-cond1" class="truncate">요금제 6개월 유지</li>
                                 <li id="val-s26p-cond2" class="truncate">부가 서비스 3개월 유지</li>
                                 <li id="val-s26p-cond3" class="truncate">보험 서비스 3개월 유지</li>
                             </ul>
                         </div>
                     </div>
-                    <button class="w-full py-1.5 border border-navy text-navy text-[11px] font-bold rounded-md hover:bg-navy hover:text-white transition-colors" onclick="openModal('갤럭시 S26+')">상세 상담받기</button>
+                    <button class="w-full py-2 border border-ibk-blue text-ibk-blue text-[12px] font-bold rounded-md hover:bg-ibk-blue hover:text-white transition-colors" onclick="openModal('갤럭시 S26+')">상세 상담받기</button>
                 </div>
             </div>
             
@@ -183,60 +183,27 @@
                 </div>
                 <div class="w-[70%] p-4 flex flex-col justify-between">
                     <div>
-                        <div class="flex justify-between items-start mb-2"><h3 class="font-bold text-sm">갤럭시 S26</h3></div>
+                        <div class="flex justify-between items-start mb-2"><h3 class="font-bold text-sm text-gray-900">갤럭시 S26</h3></div>
                         <div class="space-y-1.5 border-b border-dashed border-gray-200 pb-2 mb-2">
-                            <div class="flex justify-between text-[10px]"><span class="text-gray-400">출고가</span><span class="line-through text-gray-400" id="val-s26-price">1,155,000원</span></div>
-                            <div class="flex justify-between text-[10px]"><span class="text-magenta font-bold">추가지원금</span><span class="text-magenta font-bold" id="val-s26-support">- 155,000원</span></div>
-                            <div class="flex justify-between text-[11px]"><span class="font-bold text-gray-700">최종 기기값</span><span class="font-black text-navy" id="val-s26-device">1,000,000원</span></div>
+                            <div class="flex justify-between text-xs"><span class="text-gray-500">출고가</span><span class="line-through text-gray-500" id="val-s26-price">1,155,000원</span></div>
+                            <div class="flex justify-between text-xs"><span class="text-ibk-blue font-bold">추가지원금</span><span class="text-ibk-blue font-bold" id="val-s26-support">- 155,000원</span></div>
+                            <div class="flex justify-between text-xs"><span class="font-bold text-gray-800">최종 기기값</span><span class="font-black text-gray-900" id="val-s26-device">1,000,000원</span></div>
                         </div>
                         <div class="text-right mb-3">
-                            <p class="text-[9px] text-blue-500 font-bold" id="val-s26-discount">선택약정 25%할인</p>
-                            <p class="text-base font-black text-magenta" id="val-s26-plan-disc">월 45,750원</p>
-                            <p class="text-[8px] text-gray-400" id="val-s26-plan">(61요금제 기준)</p>
+                            <p class="text-[10px] text-ibk-accent font-bold" id="val-s26-discount">선택약정 25%할인</p>
+                            <p class="text-base font-black text-ibk-blue" id="val-s26-plan-disc">월 45,750원</p>
+                            <p class="text-[10px] text-gray-500 font-medium" id="val-s26-plan">(61요금제 기준)</p>
                         </div>
-                        <!-- 할인 조건 추가 -->
-                        <div class="bg-blue-50 p-2 rounded-lg border border-blue-100 mb-2 text-[10px] text-gray-700">
-                            <p class="font-bold text-navy mb-1"><i class="fas fa-check text-blue-500"></i> 할인 조건</p>
-                            <ul class="list-decimal pl-3.5 space-y-0.5">
+                        <div class="bg-ibk-light/60 p-2 rounded-lg border border-ibk-blue/10 mb-2 text-[11px] text-gray-800">
+                            <p class="font-bold text-ibk-blue mb-1"><i class="fas fa-check text-ibk-accent"></i> 할인 조건</p>
+                            <ul class="list-decimal pl-3.5 space-y-0.5 font-medium">
                                 <li id="val-s26-cond1" class="truncate">요금제 6개월 유지</li>
                                 <li id="val-s26-cond2" class="truncate">부가 서비스 3개월 유지</li>
                                 <li id="val-s26-cond3" class="truncate">보험 서비스 3개월 유지</li>
                             </ul>
                         </div>
                     </div>
-                    <button class="w-full py-1.5 border border-navy text-navy text-[11px] font-bold rounded-md hover:bg-navy hover:text-white transition-colors" onclick="openModal('갤럭시 S26')">상세 상담받기</button>
-                </div>
-            </div>
-
-            <!-- iPhone 17 Pro Item -->
-            <div class="bg-white rounded-2xl shadow-md overflow-hidden flex border border-gray-100">
-                <div class="w-[30%] bg-gray-50 flex items-center justify-center p-3">
-                    <img alt="iPhone 17 Pro" class="max-h-24" src="iphone17pro.jpg" onerror="this.src='https://placehold.co/300x400/f3f4f6/a1a1aa?text=iPhone+17+Pro'"/>
-                </div>
-                <div class="w-[70%] p-4 flex flex-col justify-between">
-                    <div>
-                        <div class="flex justify-between items-start mb-2"><h3 class="font-bold text-sm">아이폰 17 프로</h3><span class="bg-gray-100 text-gray-600 text-[10px] px-2 py-0.5 rounded-full font-bold">신규</span></div>
-                        <div class="space-y-1.5 border-b border-dashed border-gray-200 pb-2 mb-2">
-                            <div class="flex justify-between text-[10px]"><span class="text-gray-400">출고가</span><span class="line-through text-gray-400" id="val-ip17-price">1,550,000원</span></div>
-                            <div class="flex justify-between text-[10px]"><span class="text-magenta font-bold">추가지원금</span><span class="text-magenta font-bold" id="val-ip17-support">- 250,000원</span></div>
-                            <div class="flex justify-between text-[11px]"><span class="font-bold text-gray-700">최종 기기값</span><span class="font-black text-navy" id="val-ip17-device">1,300,000원</span></div>
-                        </div>
-                        <div class="text-right mb-3">
-                            <p class="text-[9px] text-blue-500 font-bold" id="val-ip17-discount">선택약정 25%할인</p>
-                            <p class="text-base font-black text-magenta" id="val-ip17-plan-disc">월 63,750원</p>
-                            <p class="text-[8px] text-gray-400" id="val-ip17-plan">(85요금제 기준)</p>
-                        </div>
-                        <!-- 할인 조건 추가 -->
-                        <div class="bg-blue-50 p-2 rounded-lg border border-blue-100 mb-2 text-[10px] text-gray-700">
-                            <p class="font-bold text-navy mb-1"><i class="fas fa-check text-blue-500"></i> 할인 조건</p>
-                            <ul class="list-decimal pl-3.5 space-y-0.5">
-                                <li id="val-ip17-cond1" class="truncate">요금제 6개월 유지</li>
-                                <li id="val-ip17-cond2" class="truncate">부가 서비스 3개월 유지</li>
-                                <li id="val-ip17-cond3" class="truncate">보험 서비스 3개월 유지</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <button class="w-full py-1.5 border border-navy text-navy text-[11px] font-bold rounded-md hover:bg-navy hover:text-white transition-colors" onclick="openModal('아이폰17 프로')">상세 상담받기</button>
+                    <button class="w-full py-2 border border-ibk-blue text-ibk-blue text-[12px] font-bold rounded-md hover:bg-ibk-blue hover:text-white transition-colors" onclick="openModal('갤럭시 S26')">상세 상담받기</button>
                 </div>
             </div>
 
@@ -247,28 +214,27 @@
                 </div>
                 <div class="w-[70%] p-4 flex flex-col justify-between">
                     <div>
-                        <div class="flex justify-between items-start mb-2"><h3 class="font-bold text-sm">갤럭시 Z플립7</h3></div>
+                        <div class="flex justify-between items-start mb-2"><h3 class="font-bold text-sm text-gray-900">갤럭시 Z플립7</h3></div>
                         <div class="space-y-1.5 border-b border-dashed border-gray-200 pb-2 mb-2">
-                            <div class="flex justify-between text-[10px]"><span class="text-gray-400">출고가</span><span class="line-through text-gray-400" id="val-zflip7-price">1,399,200원</span></div>
-                            <div class="flex justify-between text-[10px]"><span class="text-magenta font-bold">추가지원금</span><span class="text-magenta font-bold" id="val-zflip7-support">- 399,200원</span></div>
-                            <div class="flex justify-between text-[11px]"><span class="font-bold text-gray-700">최종 기기값</span><span class="font-black text-navy" id="val-zflip7-device">1,000,000원</span></div>
+                            <div class="flex justify-between text-xs"><span class="text-gray-500">출고가</span><span class="line-through text-gray-500" id="val-zflip7-price">1,399,200원</span></div>
+                            <div class="flex justify-between text-xs"><span class="text-ibk-blue font-bold">추가지원금</span><span class="text-ibk-blue font-bold" id="val-zflip7-support">- 399,200원</span></div>
+                            <div class="flex justify-between text-xs"><span class="font-bold text-gray-800">최종 기기값</span><span class="font-black text-gray-900" id="val-zflip7-device">1,000,000원</span></div>
                         </div>
                         <div class="text-right mb-3">
-                            <p class="text-[9px] text-blue-500 font-bold" id="val-zflip7-discount">선택약정 25%할인</p>
-                            <p class="text-base font-black text-magenta" id="val-zflip7-plan-disc">월 63,750원</p>
-                            <p class="text-[8px] text-gray-400" id="val-zflip7-plan">(85요금제 기준)</p>
+                            <p class="text-[10px] text-ibk-accent font-bold" id="val-zflip7-discount">선택약정 25%할인</p>
+                            <p class="text-base font-black text-ibk-blue" id="val-zflip7-plan-disc">월 63,750원</p>
+                            <p class="text-[10px] text-gray-500 font-medium" id="val-zflip7-plan">(85요금제 기준)</p>
                         </div>
-                        <!-- 할인 조건 추가 -->
-                        <div class="bg-blue-50 p-2 rounded-lg border border-blue-100 mb-2 text-[10px] text-gray-700">
-                            <p class="font-bold text-navy mb-1"><i class="fas fa-check text-blue-500"></i> 할인 조건</p>
-                            <ul class="list-decimal pl-3.5 space-y-0.5">
+                        <div class="bg-ibk-light/60 p-2 rounded-lg border border-ibk-blue/10 mb-2 text-[11px] text-gray-800">
+                            <p class="font-bold text-ibk-blue mb-1"><i class="fas fa-check text-ibk-accent"></i> 할인 조건</p>
+                            <ul class="list-decimal pl-3.5 space-y-0.5 font-medium">
                                 <li id="val-zflip7-cond1" class="truncate">요금제 6개월 유지</li>
                                 <li id="val-zflip7-cond2" class="truncate">부가 서비스 3개월 유지</li>
                                 <li id="val-zflip7-cond3" class="truncate">보험 서비스 3개월 유지</li>
                             </ul>
                         </div>
                     </div>
-                    <button class="w-full py-1.5 border border-navy text-navy text-[11px] font-bold rounded-md hover:bg-navy hover:text-white transition-colors" onclick="openModal('갤럭시 Z플립7')">상세 상담받기</button>
+                    <button class="w-full py-2 border border-ibk-blue text-ibk-blue text-[12px] font-bold rounded-md hover:bg-ibk-blue hover:text-white transition-colors" onclick="openModal('갤럭시 Z플립7')">상세 상담받기</button>
                 </div>
             </div>
 
@@ -279,61 +245,152 @@
                 </div>
                 <div class="w-[70%] p-4 flex flex-col justify-between">
                     <div>
-                        <div class="flex justify-between items-start mb-2"><h3 class="font-bold text-sm">갤럭시 Z폴드7</h3></div>
+                        <div class="flex justify-between items-start mb-2"><h3 class="font-bold text-sm text-gray-900">갤럭시 Z폴드7</h3></div>
                         <div class="space-y-1.5 border-b border-dashed border-gray-200 pb-2 mb-2">
-                            <div class="flex justify-between text-[10px]"><span class="text-gray-400">출고가</span><span class="line-through text-gray-400" id="val-zfold7-price">2,097,700원</span></div>
-                            <div class="flex justify-between text-[10px]"><span class="text-magenta font-bold">추가지원금</span><span class="text-magenta font-bold" id="val-zfold7-support">- 500,000원</span></div>
-                            <div class="flex justify-between text-[11px]"><span class="font-bold text-gray-700">최종 기기값</span><span class="font-black text-navy" id="val-zfold7-device">1,597,700원</span></div>
+                            <div class="flex justify-between text-xs"><span class="text-gray-500">출고가</span><span class="line-through text-gray-500" id="val-zfold7-price">2,097,700원</span></div>
+                            <div class="flex justify-between text-xs"><span class="text-ibk-blue font-bold">추가지원금</span><span class="text-ibk-blue font-bold" id="val-zfold7-support">- 500,000원</span></div>
+                            <div class="flex justify-between text-xs"><span class="font-bold text-gray-800">최종 기기값</span><span class="font-black text-gray-900" id="val-zfold7-device">1,597,700원</span></div>
                         </div>
                         <div class="text-right mb-3">
-                            <p class="text-[9px] text-blue-500 font-bold" id="val-zfold7-discount">선택약정 25%할인</p>
-                            <p class="text-base font-black text-magenta" id="val-zfold7-plan-disc">월 63,750원</p>
-                            <p class="text-[8px] text-gray-400" id="val-zfold7-plan">(85요금제 기준)</p>
+                            <p class="text-[10px] text-ibk-accent font-bold" id="val-zfold7-discount">선택약정 25%할인</p>
+                            <p class="text-base font-black text-ibk-blue" id="val-zfold7-plan-disc">월 63,750원</p>
+                            <p class="text-[10px] text-gray-500 font-medium" id="val-zfold7-plan">(85요금제 기준)</p>
                         </div>
-                        <!-- 할인 조건 추가 -->
-                        <div class="bg-blue-50 p-2 rounded-lg border border-blue-100 mb-2 text-[10px] text-gray-700">
-                            <p class="font-bold text-navy mb-1"><i class="fas fa-check text-blue-500"></i> 할인 조건</p>
-                            <ul class="list-decimal pl-3.5 space-y-0.5">
+                        <div class="bg-ibk-light/60 p-2 rounded-lg border border-ibk-blue/10 mb-2 text-[11px] text-gray-800">
+                            <p class="font-bold text-ibk-blue mb-1"><i class="fas fa-check text-ibk-accent"></i> 할인 조건</p>
+                            <ul class="list-decimal pl-3.5 space-y-0.5 font-medium">
                                 <li id="val-zfold7-cond1" class="truncate">요금제 6개월 유지</li>
                                 <li id="val-zfold7-cond2" class="truncate">부가 서비스 3개월 유지</li>
                                 <li id="val-zfold7-cond3" class="truncate">보험 서비스 3개월 유지</li>
                             </ul>
                         </div>
                     </div>
-                    <button class="w-full py-1.5 border border-navy text-navy text-[11px] font-bold rounded-md hover:bg-navy hover:text-white transition-colors" onclick="openModal('갤럭시 Z폴드7')">상세 상담받기</button>
+                    <button class="w-full py-2 border border-ibk-blue text-ibk-blue text-[12px] font-bold rounded-md hover:bg-ibk-blue hover:text-white transition-colors" onclick="openModal('갤럭시 Z폴드7')">상세 상담받기</button>
                 </div>
             </div>
 
             <!-- Galaxy Z Fold 5 Item -->
             <div class="bg-white rounded-2xl shadow-md overflow-hidden flex border border-gray-100">
                 <div class="w-[30%] bg-gray-50 flex items-center justify-center p-3 relative">
-                    <span class="absolute top-1 left-1 bg-red-500 text-white text-[8px] px-1.5 rounded font-bold">특가</span>
+                    <span class="absolute top-1 left-1 bg-red-500 text-white text-[10px] px-1.5 py-0.5 rounded font-bold">특가</span>
                     <img alt="Galaxy Z Fold 5" class="max-h-24" src="zfold5.jpg" onerror="this.src='https://placehold.co/300x400/f3f4f6/a1a1aa?text=Z+Fold+5'"/>
                 </div>
                 <div class="w-[70%] p-4 flex flex-col justify-between">
                     <div>
-                        <div class="flex justify-between items-start mb-2"><h3 class="font-bold text-sm">갤럭시 Z폴드5</h3></div>
+                        <div class="flex justify-between items-start mb-2"><h3 class="font-bold text-sm text-gray-900">갤럭시 Z폴드5</h3></div>
                         <div class="space-y-1.5 border-b border-dashed border-gray-200 pb-2 mb-2">
-                            <div class="flex justify-between text-[10px]"><span class="text-gray-400">출고가</span><span class="line-through text-gray-400" id="val-zfold5-price">1,989,800원</span></div>
-                            <div class="flex justify-between text-[10px]"><span class="text-magenta font-bold">추가지원금</span><span class="text-magenta font-bold" id="val-zfold5-support">- 1,000,000원</span></div>
-                            <div class="flex justify-between text-[11px]"><span class="font-bold text-gray-700">최종 기기값</span><span class="font-black text-navy" id="val-zfold5-device">989,800원</span></div>
+                            <div class="flex justify-between text-xs"><span class="text-gray-500">출고가</span><span class="line-through text-gray-500" id="val-zfold5-price">1,989,800원</span></div>
+                            <div class="flex justify-between text-xs"><span class="text-ibk-blue font-bold">추가지원금</span><span class="text-ibk-blue font-bold" id="val-zfold5-support">- 1,000,000원</span></div>
+                            <div class="flex justify-between text-xs"><span class="font-bold text-gray-800">최종 기기값</span><span class="font-black text-gray-900" id="val-zfold5-device">989,800원</span></div>
                         </div>
                         <div class="text-right mb-3">
-                            <p class="text-[9px] text-blue-500 font-bold" id="val-zfold5-discount">선택약정 25%할인</p>
-                            <p class="text-base font-black text-magenta" id="val-zfold5-plan-disc">월 63,750원</p>
-                            <p class="text-[8px] text-gray-400" id="val-zfold5-plan">(85요금제 기준)</p>
+                            <p class="text-[10px] text-ibk-accent font-bold" id="val-zfold5-discount">선택약정 25%할인</p>
+                            <p class="text-base font-black text-ibk-blue" id="val-zfold5-plan-disc">월 63,750원</p>
+                            <p class="text-[10px] text-gray-500 font-medium" id="val-zfold5-plan">(85요금제 기준)</p>
                         </div>
-                        <!-- 할인 조건 추가 -->
-                        <div class="bg-blue-50 p-2 rounded-lg border border-blue-100 mb-2 text-[10px] text-gray-700">
-                            <p class="font-bold text-navy mb-1"><i class="fas fa-check text-blue-500"></i> 할인 조건</p>
-                            <ul class="list-decimal pl-3.5 space-y-0.5">
+                        <div class="bg-ibk-light/60 p-2 rounded-lg border border-ibk-blue/10 mb-2 text-[11px] text-gray-800">
+                            <p class="font-bold text-ibk-blue mb-1"><i class="fas fa-check text-ibk-accent"></i> 할인 조건</p>
+                            <ul class="list-decimal pl-3.5 space-y-0.5 font-medium">
                                 <li id="val-zfold5-cond1" class="truncate">요금제 6개월 유지</li>
                                 <li id="val-zfold5-cond2" class="truncate">부가 서비스 3개월 유지</li>
                                 <li id="val-zfold5-cond3" class="truncate">보험 서비스 3개월 유지</li>
                             </ul>
                         </div>
                     </div>
-                    <button class="w-full py-1.5 border border-navy text-navy text-[11px] font-bold rounded-md hover:bg-navy hover:text-white transition-colors" onclick="openModal('갤럭시 Z폴드5')">상세 상담받기</button>
+                    <button class="w-full py-2 border border-ibk-blue text-ibk-blue text-[12px] font-bold rounded-md hover:bg-ibk-blue hover:text-white transition-colors" onclick="openModal('갤럭시 Z폴드5')">상세 상담받기</button>
+                </div>
+            </div>
+
+            <!-- iPhone 17 Pro Max Item -->
+            <div class="bg-white rounded-2xl shadow-md overflow-hidden flex border border-gray-100">
+                <div class="w-[30%] bg-gray-50 flex items-center justify-center p-3">
+                    <img alt="iPhone 17 Pro Max" class="max-h-24" src="iphone17promax.jpg" onerror="this.src='https://placehold.co/300x400/f3f4f6/a1a1aa?text=iPhone+17+Pro+Max'"/>
+                </div>
+                <div class="w-[70%] p-4 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-2"><h3 class="font-bold text-sm text-gray-900">아이폰 17 프로맥스</h3><span class="bg-gray-100 text-gray-600 text-[10px] px-2 py-0.5 rounded-full font-bold">신규</span></div>
+                        <div class="space-y-1.5 border-b border-dashed border-gray-200 pb-2 mb-2">
+                            <div class="flex justify-between text-xs"><span class="text-gray-500">출고가</span><span class="line-through text-gray-500" id="val-ip17pm-price">1,900,000원</span></div>
+                            <div class="flex justify-between text-xs"><span class="text-ibk-blue font-bold">추가지원금</span><span class="text-ibk-blue font-bold" id="val-ip17pm-support">- 300,000원</span></div>
+                            <div class="flex justify-between text-xs"><span class="font-bold text-gray-800">최종 기기값</span><span class="font-black text-gray-900" id="val-ip17pm-device">1,600,000원</span></div>
+                        </div>
+                        <div class="text-right mb-3">
+                            <p class="text-[10px] text-ibk-accent font-bold" id="val-ip17pm-discount">선택약정 25%할인</p>
+                            <p class="text-base font-black text-ibk-blue" id="val-ip17pm-plan-disc">월 63,750원</p>
+                            <p class="text-[10px] text-gray-500 font-medium" id="val-ip17pm-plan">(85요금제 기준)</p>
+                        </div>
+                        <div class="bg-ibk-light/60 p-2 rounded-lg border border-ibk-blue/10 mb-2 text-[11px] text-gray-800">
+                            <p class="font-bold text-ibk-blue mb-1"><i class="fas fa-check text-ibk-accent"></i> 할인 조건</p>
+                            <ul class="list-decimal pl-3.5 space-y-0.5 font-medium">
+                                <li id="val-ip17pm-cond1" class="truncate">요금제 6개월 유지</li>
+                                <li id="val-ip17pm-cond2" class="truncate">부가 서비스 3개월 유지</li>
+                                <li id="val-ip17pm-cond3" class="truncate">보험 서비스 3개월 유지</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <button class="w-full py-2 border border-ibk-blue text-ibk-blue text-[12px] font-bold rounded-md hover:bg-ibk-blue hover:text-white transition-colors" onclick="openModal('아이폰17 프로맥스')">상세 상담받기</button>
+                </div>
+            </div>
+
+            <!-- iPhone 17 Pro Item -->
+            <div class="bg-white rounded-2xl shadow-md overflow-hidden flex border border-gray-100">
+                <div class="w-[30%] bg-gray-50 flex items-center justify-center p-3">
+                    <img alt="iPhone 17 Pro" class="max-h-24" src="iphone17pro.jpg" onerror="this.src='https://placehold.co/300x400/f3f4f6/a1a1aa?text=iPhone+17+Pro'"/>
+                </div>
+                <div class="w-[70%] p-4 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-2"><h3 class="font-bold text-sm text-gray-900">아이폰 17 프로</h3><span class="bg-gray-100 text-gray-600 text-[10px] px-2 py-0.5 rounded-full font-bold">신규</span></div>
+                        <div class="space-y-1.5 border-b border-dashed border-gray-200 pb-2 mb-2">
+                            <div class="flex justify-between text-xs"><span class="text-gray-500">출고가</span><span class="line-through text-gray-500" id="val-ip17-price">1,550,000원</span></div>
+                            <div class="flex justify-between text-xs"><span class="text-ibk-blue font-bold">추가지원금</span><span class="text-ibk-blue font-bold" id="val-ip17-support">- 250,000원</span></div>
+                            <div class="flex justify-between text-xs"><span class="font-bold text-gray-800">최종 기기값</span><span class="font-black text-gray-900" id="val-ip17-device">1,300,000원</span></div>
+                        </div>
+                        <div class="text-right mb-3">
+                            <p class="text-[10px] text-ibk-accent font-bold" id="val-ip17-discount">선택약정 25%할인</p>
+                            <p class="text-base font-black text-ibk-blue" id="val-ip17-plan-disc">월 63,750원</p>
+                            <p class="text-[10px] text-gray-500 font-medium" id="val-ip17-plan">(85요금제 기준)</p>
+                        </div>
+                        <div class="bg-ibk-light/60 p-2 rounded-lg border border-ibk-blue/10 mb-2 text-[11px] text-gray-800">
+                            <p class="font-bold text-ibk-blue mb-1"><i class="fas fa-check text-ibk-accent"></i> 할인 조건</p>
+                            <ul class="list-decimal pl-3.5 space-y-0.5 font-medium">
+                                <li id="val-ip17-cond1" class="truncate">요금제 6개월 유지</li>
+                                <li id="val-ip17-cond2" class="truncate">부가 서비스 3개월 유지</li>
+                                <li id="val-ip17-cond3" class="truncate">보험 서비스 3개월 유지</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <button class="w-full py-2 border border-ibk-blue text-ibk-blue text-[12px] font-bold rounded-md hover:bg-ibk-blue hover:text-white transition-colors" onclick="openModal('아이폰17 프로')">상세 상담받기</button>
+                </div>
+            </div>
+
+            <!-- iPhone 17 Item -->
+            <div class="bg-white rounded-2xl shadow-md overflow-hidden flex border border-gray-100">
+                <div class="w-[30%] bg-gray-50 flex items-center justify-center p-3">
+                    <img alt="iPhone 17" class="max-h-24" src="iphone17.jpg" onerror="this.src='https://placehold.co/300x400/f3f4f6/a1a1aa?text=iPhone+17'"/>
+                </div>
+                <div class="w-[70%] p-4 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-2"><h3 class="font-bold text-sm text-gray-900">아이폰 17</h3><span class="bg-gray-100 text-gray-600 text-[10px] px-2 py-0.5 rounded-full font-bold">신규</span></div>
+                        <div class="space-y-1.5 border-b border-dashed border-gray-200 pb-2 mb-2">
+                            <div class="flex justify-between text-xs"><span class="text-gray-500">출고가</span><span class="line-through text-gray-500" id="val-ip17base-price">1,250,000원</span></div>
+                            <div class="flex justify-between text-xs"><span class="text-ibk-blue font-bold">추가지원금</span><span class="text-ibk-blue font-bold" id="val-ip17base-support">- 200,000원</span></div>
+                            <div class="flex justify-between text-xs"><span class="font-bold text-gray-800">최종 기기값</span><span class="font-black text-gray-900" id="val-ip17base-device">1,050,000원</span></div>
+                        </div>
+                        <div class="text-right mb-3">
+                            <p class="text-[10px] text-ibk-accent font-bold" id="val-ip17base-discount">선택약정 25%할인</p>
+                            <p class="text-base font-black text-ibk-blue" id="val-ip17base-plan-disc">월 63,750원</p>
+                            <p class="text-[10px] text-gray-500 font-medium" id="val-ip17base-plan">(85요금제 기준)</p>
+                        </div>
+                        <div class="bg-ibk-light/60 p-2 rounded-lg border border-ibk-blue/10 mb-2 text-[11px] text-gray-800">
+                            <p class="font-bold text-ibk-blue mb-1"><i class="fas fa-check text-ibk-accent"></i> 할인 조건</p>
+                            <ul class="list-decimal pl-3.5 space-y-0.5 font-medium">
+                                <li id="val-ip17base-cond1" class="truncate">요금제 6개월 유지</li>
+                                <li id="val-ip17base-cond2" class="truncate">부가 서비스 3개월 유지</li>
+                                <li id="val-ip17base-cond3" class="truncate">보험 서비스 3개월 유지</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <button class="w-full py-2 border border-ibk-blue text-ibk-blue text-[12px] font-bold rounded-md hover:bg-ibk-blue hover:text-white transition-colors" onclick="openModal('아이폰17')">상세 상담받기</button>
                 </div>
             </div>
 
@@ -344,29 +401,29 @@
     <!-- BEGIN: ReceiptUI -->
     <section class="py-12 px-6 bg-gray-200" data-purpose="bill-example">
         <div class="max-w-md mx-auto">
-            <h2 class="text-center text-lg font-black text-navy mb-8">4인 가족 결합 시 청구 요금 예시</h2>
+            <h2 class="text-center text-lg font-black text-gray-800 mb-8">4인 가족 결합 시 청구 요금 예시</h2>
             <div class="bg-white shadow-2xl relative pt-10 pb-8 px-6 overflow-hidden">
                 <div class="receipt-edge-top absolute top-0 left-0 w-full"></div>
                 <div class="text-center border-b-2 border-dashed border-gray-300 pb-4 mb-6">
-                    <h3 class="font-mono text-lg font-bold">U+ 가족 결합 영수증</h3>
-                    <p class="text-[10px] text-gray-400 uppercase tracking-widest mt-1">H-BIT Company Special Offer</p>
+                    <h3 class="font-mono text-lg font-bold text-gray-900">U+ 가족 결합 영수증</h3>
+                    <p class="text-[11px] text-gray-500 uppercase tracking-widest mt-1">H-BIT Company Special Offer</p>
                 </div>
-                <div class="space-y-4 font-mono text-sm text-gray-700 mb-8">
+                <div class="space-y-4 font-mono text-sm text-gray-800 mb-8 font-medium">
                     <div class="flex justify-between items-start">
-                        <div><p class="font-bold">성인 휴대폰 (2회선)</p><p class="text-[10px] text-gray-400">유튜브 프리미엄/넷플릭스 포함</p></div><p>136,500원</p>
+                        <div><p class="font-bold text-gray-900">성인 휴대폰 (2회선)</p><p class="text-xs text-gray-500">유튜브 프리미엄/넷플릭스 포함</p></div><p>136,500원</p>
                     </div>
-                    <div class="flex justify-between"><p class="font-bold">미성년 자녀 (2회선)</p><p class="text-blue-600 font-bold">0원</p></div>
-                    <div class="flex justify-between border-t border-gray-100 pt-3"><p class="font-bold">인터넷 500M + TV</p><p>36,300원</p></div>
+                    <div class="flex justify-between"><p class="font-bold text-gray-900">미성년 자녀 (2회선)</p><p class="text-ibk-blue font-bold">0원</p></div>
+                    <div class="flex justify-between border-t border-gray-100 pt-3"><p class="font-bold text-gray-900">인터넷 500M + TV</p><p>36,300원</p></div>
                 </div>
-                <div class="border-t-4 border-navy pt-4">
-                    <div class="flex justify-between items-baseline"><span class="text-xs font-bold text-gray-500 uppercase">Total Monthly</span><span class="text-3xl font-black text-navy">172,800원</span></div>
+                <div class="border-t-4 border-ibk-blue pt-4">
+                    <div class="flex justify-between items-baseline"><span class="text-sm font-bold text-gray-600 uppercase">Total Monthly</span><span class="text-3xl font-black text-ibk-blue">172,800원</span></div>
                 </div>
                 <div class="mt-8 bg-yellow-50 border border-yellow-200 p-3 rounded-lg text-center">
-                    <p class="text-[11px] font-bold text-yellow-800">★ 가입 즉시 특별 현금 지원금 지급 ★</p>
+                    <p class="text-xs font-bold text-yellow-800">★ 가입 즉시 특별 현금 지원금 지급 ★</p>
                 </div>
                 <div class="receipt-edge-bottom absolute bottom-0 left-0 w-full"></div>
             </div>
-            <div class="mt-10"><button class="w-full bg-magenta text-white font-bold py-4 rounded-full shadow-xl text-lg transition-transform active:scale-95" onclick="openModal('단말기 없이 요금할인/결합')">가족 맞춤 요금 계산하기</button></div>
+            <div class="mt-10"><button class="w-full bg-ibk-blue text-white font-bold py-4 rounded-full shadow-xl text-lg hover:bg-ibk-hover transition-transform active:scale-95" onclick="openModal('단말기 없이 요금할인/결합')">가족 맞춤 요금 계산하기</button></div>
         </div>
     </section>
     <!-- END: ReceiptUI -->
@@ -375,15 +432,15 @@
     <footer class="bg-gray-900 text-gray-400 py-12 px-6 pb-28" data-purpose="site-footer">
         <div class="max-w-2xl mx-auto text-center md:text-left">
             <h2 class="text-white text-lg font-bold mb-4">한빛컴퍼니 (LGU+ 공식대리점)</h2>
-            <div class="text-[11px] leading-relaxed space-y-1 mb-8 opacity-70">
+            <div class="text-xs leading-relaxed space-y-1 mb-8 opacity-80">
                 <p>상호명: 한빛컴퍼니 | 대표자: 김영주 | 사업자번호: 652-06-01248</p>
                 <p>대표번호: 054-443-8001 | 운영시간: 10:00 ~ 20:00 (연중무휴)</p>
-                <p class="mt-4">본 사이트는 IBK기업은행 임직원 전용 서비스 안내 페이지입니다.</p>
+                <p class="mt-4 text-gray-300 font-medium">본 사이트는 IBK기업은행 임직원 전용 서비스 안내 페이지입니다.</p>
             </div>
             <div class="grid grid-cols-1 gap-3">
                 <a class="bg-[#FEE500] text-[#3c1e1e] font-bold py-3 rounded-xl flex items-center justify-center gap-2" href="http://pf.kakao.com/_rExbYG/chat" target="_blank"><i class="fas fa-comment"></i> 카카오톡 상담 채널</a>
-                <a class="bg-gray-800 text-white font-bold py-3 rounded-xl flex items-center justify-center gap-2" href="https://naver.me/GSc1O9Tw" target="_blank"><i class="fas fa-map-marker-alt"></i> 구미 직영 매장 위치</a>
-                <button class="text-[10px] mt-4 opacity-30 hover:opacity-100 transition-opacity" onclick="openPasswordModal()">관리자 모드</button>
+                <a class="bg-gray-800 text-white font-bold py-3 rounded-xl flex items-center justify-center gap-2 hover:bg-gray-700" href="https://naver.me/GSc1O9Tw" target="_blank"><i class="fas fa-map-marker-alt"></i> 구미 직영 매장 위치</a>
+                <button class="text-xs mt-4 opacity-30 hover:opacity-100 transition-opacity" onclick="openPasswordModal()">관리자 모드</button>
             </div>
         </div>
     </footer>
@@ -391,34 +448,36 @@
 
     <!-- BEGIN: FloatingButton -->
     <div class="fixed bottom-8 right-6 z-50">
-        <button class="w-16 h-16 bg-magenta text-white rounded-full shadow-2xl flex items-center justify-center text-2xl animate-bounce hover:scale-110 transition-transform" onclick="openModal()"><i class="fas fa-headset"></i></button>
+        <button class="w-16 h-16 bg-ibk-accent text-white rounded-full shadow-2xl flex items-center justify-center text-2xl animate-bounce hover:scale-110 transition-transform" onclick="openModal()"><i class="fas fa-headset"></i></button>
     </div>
     <!-- END: FloatingButton -->
 
     <!-- BEGIN: ConsultModal -->
     <div class="fixed inset-0 bg-black/70 z-[60] hidden flex items-center justify-center p-4" id="consultModal">
         <div class="bg-white rounded-3xl w-full max-w-md overflow-hidden shadow-2xl transform transition-all">
-            <div class="bg-navy p-5 text-white flex justify-between items-center"><h3 class="font-bold">임직원 특별 혜택 신청</h3><button class="text-gray-400 hover:text-white" onclick="closeModal()"><i class="fas fa-times text-xl"></i></button></div>
+            <div class="bg-ibk-blue p-5 text-white flex justify-between items-center"><h3 class="font-bold">임직원 특별 혜택 신청</h3><button class="text-gray-300 hover:text-white" onclick="closeModal()"><i class="fas fa-times text-xl"></i></button></div>
             <form class="p-6 space-y-4" onsubmit="handleConsultSubmit(event)">
-                <div><label class="block text-xs font-bold text-gray-500 mb-1">성함</label><input class="w-full border-gray-200 rounded-xl focus:ring-magenta focus:border-magenta" id="formName" placeholder="성함을 입력하세요" required="" type="text"/></div>
-                <div><label class="block text-xs font-bold text-gray-500 mb-1">연락처</label><input class="w-full border-gray-200 rounded-xl focus:ring-magenta focus:border-magenta" id="formPhone" placeholder="010-0000-0000" required="" type="tel"/></div>
+                <div><label class="block text-xs font-bold text-gray-600 mb-1">성함</label><input class="w-full border-gray-200 rounded-xl focus:ring-ibk-blue focus:border-ibk-blue" id="formName" placeholder="성함을 입력하세요" required="" type="text"/></div>
+                <div><label class="block text-xs font-bold text-gray-600 mb-1">연락처</label><input class="w-full border-gray-200 rounded-xl focus:ring-ibk-blue focus:border-ibk-blue" id="formPhone" placeholder="010-0000-0000" required="" type="tel"/></div>
                 <div>
-                    <label class="block text-xs font-bold text-gray-500 mb-1">관심 모델</label>
-                    <select class="w-full border-gray-200 rounded-xl focus:ring-magenta focus:border-magenta" id="formModel">
+                    <label class="block text-xs font-bold text-gray-600 mb-1">관심 모델</label>
+                    <select class="w-full border-gray-200 rounded-xl focus:ring-ibk-blue focus:border-ibk-blue" id="formModel">
                         <option value="갤럭시 S26 울트라">갤럭시 S26 울트라</option>
                         <option value="갤럭시 S26+">갤럭시 S26+</option>
                         <option value="갤럭시 S26">갤럭시 S26</option>
-                        <option value="아이폰17 프로">아이폰17 프로</option>
                         <option value="갤럭시 Z플립7">갤럭시 Z플립7</option>
                         <option value="갤럭시 Z폴드7">갤럭시 Z폴드7</option>
-                        <option value="갤럭시 Z폴드5">갤럭시 초특가 (갤럭시 Z폴드5)</option>
+                        <option value="갤럭시 Z폴드5">갤럭시 Z폴드5</option>
+                        <option value="아이폰17 프로맥스">아이폰17 프로맥스</option>
+                        <option value="아이폰17 프로">아이폰17 프로</option>
+                        <option value="아이폰17">아이폰17</option>
                         <option value="단말기 없이 요금할인/결합">결합형 (110만원 혜택)</option>
                     </select>
                 </div>
-                <div class="bg-magenta/5 p-3 rounded-xl border border-magenta/10">
-                    <p class="text-[10px] text-magenta font-bold leading-tight">* 신청 완료 후 카카오톡으로 연결됩니다. <br/>* 대화창에 내용을 붙여넣기 해주시면 빠른 상담이 가능합니다.</p>
+                <div class="bg-ibk-light p-3 rounded-xl border border-ibk-accent/20">
+                    <p class="text-xs text-ibk-blue font-bold leading-relaxed">* 신청 완료 후 카카오톡으로 연결됩니다. <br/>* 대화창에 내용을 붙여넣기 해주시면 빠른 상담이 가능합니다.</p>
                 </div>
-                <button class="w-full bg-magenta text-white font-bold py-4 rounded-2xl shadow-lg hover:bg-magenta-hover transition-colors" type="submit">상담 신청하고 카톡하기</button>
+                <button class="w-full bg-ibk-blue text-white font-bold py-4 rounded-2xl shadow-lg hover:bg-ibk-hover transition-colors" type="submit">상담 신청하고 카톡하기</button>
             </form>
         </div>
     </div>
@@ -427,13 +486,13 @@
     <!-- [관리자 이메일 인증 모달] -->
     <div id="passwordModal" class="fixed inset-0 bg-black/80 z-[70] hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-sm w-full overflow-hidden">
-            <div class="bg-navy py-4 px-6 flex justify-between text-white"><h3 class="font-bold"><i class="fas fa-lock"></i> 관리자 로그인</h3><button onclick="closePasswordModal()"><i class="fas fa-times"></i></button></div>
+            <div class="bg-ibk-blue py-4 px-6 flex justify-between text-white"><h3 class="font-bold"><i class="fas fa-lock"></i> 관리자 로그인</h3><button onclick="closePasswordModal()"><i class="fas fa-times"></i></button></div>
             <div class="p-6">
                 <p class="text-sm text-gray-600 mb-4">Firebase에 등록된 계정으로 로그인하세요.</p>
-                <input type="email" id="adminEmailInput" class="w-full border-gray-200 rounded-xl px-4 py-3 mb-3 focus:ring-magenta" placeholder="이메일 (예: admin@hbit.com)">
-                <input type="password" id="adminPasswordInput" class="w-full border-gray-200 rounded-xl px-4 py-3 mb-2 focus:ring-magenta" placeholder="비밀번호" onkeypress="if(event.key==='Enter') checkAdminPassword()">
+                <input type="email" id="adminEmailInput" class="w-full border-gray-200 rounded-xl px-4 py-3 mb-3 focus:ring-ibk-blue" placeholder="이메일 (예: admin@hbit.com)">
+                <input type="password" id="adminPasswordInput" class="w-full border-gray-200 rounded-xl px-4 py-3 mb-2 focus:ring-ibk-blue" placeholder="비밀번호" onkeypress="if(event.key==='Enter') checkAdminPassword()">
                 <p id="passwordErrorMsg" class="text-red-500 text-xs hidden mb-4">로그인 실패: 이메일이나 비밀번호를 확인하세요.</p>
-                <button onclick="checkAdminPassword()" class="w-full bg-navy text-white font-bold py-3 rounded-xl mt-2 hover:bg-gray-800">안전하게 로그인</button>
+                <button onclick="checkAdminPassword()" class="w-full bg-ibk-blue text-white font-bold py-3 rounded-xl mt-2 hover:bg-ibk-hover">안전하게 로그인</button>
             </div>
         </div>
     </div>
@@ -446,120 +505,152 @@
             <div class="p-4 md:p-6 overflow-y-auto flex-grow bg-gray-50 space-y-4">
                 <!-- S26 Ultra -->
                 <div class="bg-white p-4 border border-gray-100 rounded-2xl shadow-sm">
-                    <h4 class="font-bold text-magenta mb-3 border-b pb-2 text-sm">1. 갤럭시 S26 울트라 (메인)</h4>
+                    <h4 class="font-bold text-ibk-blue mb-3 border-b pb-2 text-sm">1. 갤럭시 S26 울트라 (메인)</h4>
                     <div class="grid grid-cols-2 gap-3 text-sm">
                         <div><label class="text-gray-500 text-xs">출고가</label><input type="text" id="admin-s26u-price" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
-                        <div><label class="text-magenta text-xs font-bold">추가지원금</label><input type="text" id="admin-s26u-support" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
+                        <div><label class="text-ibk-blue text-xs font-bold">추가지원금</label><input type="text" id="admin-s26u-support" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
                         <div><label class="text-gray-800 text-xs font-bold">기기값</label><input type="text" id="admin-s26u-device" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
-                        <div><label class="text-blue-500 text-xs font-bold">할인 종류 문구</label><input type="text" id="admin-s26u-discount" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
-                        <div><label class="text-magenta text-xs font-bold">월요금 (할인적용)</label><input type="text" id="admin-s26u-plan-disc" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
+                        <div><label class="text-ibk-accent text-xs font-bold">할인 종류 문구</label><input type="text" id="admin-s26u-discount" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
+                        <div><label class="text-ibk-blue text-xs font-bold">월요금 (할인적용)</label><input type="text" id="admin-s26u-plan-disc" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
                         <div><label class="text-gray-500 text-xs">기준 요금제 문구</label><input type="text" id="admin-s26u-plan" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
                         <div class="col-span-2 border-t border-dashed border-gray-200 my-1"></div>
-                        <div class="col-span-2"><label class="text-blue-600 text-[10px] font-bold">할인 조건 1</label><input type="text" id="admin-s26u-cond1" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
-                        <div class="col-span-2"><label class="text-blue-600 text-[10px] font-bold">할인 조건 2</label><input type="text" id="admin-s26u-cond2" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
-                        <div class="col-span-2"><label class="text-blue-600 text-[10px] font-bold">할인 조건 3</label><input type="text" id="admin-s26u-cond3" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
+                        <div class="col-span-2"><label class="text-ibk-accent text-[11px] font-bold">할인 조건 1</label><input type="text" id="admin-s26u-cond1" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
+                        <div class="col-span-2"><label class="text-ibk-accent text-[11px] font-bold">할인 조건 2</label><input type="text" id="admin-s26u-cond2" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
+                        <div class="col-span-2"><label class="text-ibk-accent text-[11px] font-bold">할인 조건 3</label><input type="text" id="admin-s26u-cond3" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
                     </div>
                 </div>
                 <!-- S26+ -->
                 <div class="bg-white p-4 border border-gray-100 rounded-2xl shadow-sm">
-                    <h4 class="font-bold text-navy mb-3 border-b pb-2 text-sm">2. 갤럭시 S26+ (그리드)</h4>
+                    <h4 class="font-bold text-gray-800 mb-3 border-b pb-2 text-sm">2. 갤럭시 S26+ (그리드)</h4>
                     <div class="grid grid-cols-2 gap-3 text-sm">
                         <div><label class="text-gray-500 text-xs">출고가</label><input type="text" id="admin-s26p-price" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
-                        <div><label class="text-magenta text-xs font-bold">추가지원금</label><input type="text" id="admin-s26p-support" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
+                        <div><label class="text-ibk-blue text-xs font-bold">추가지원금</label><input type="text" id="admin-s26p-support" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
                         <div><label class="text-gray-800 text-xs font-bold">기기값</label><input type="text" id="admin-s26p-device" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
-                        <div><label class="text-blue-500 text-xs font-bold">할인 종류 문구</label><input type="text" id="admin-s26p-discount" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
-                        <div><label class="text-magenta text-xs font-bold">월요금 (할인적용)</label><input type="text" id="admin-s26p-plan-disc" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
+                        <div><label class="text-ibk-accent text-xs font-bold">할인 종류 문구</label><input type="text" id="admin-s26p-discount" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
+                        <div><label class="text-ibk-blue text-xs font-bold">월요금 (할인적용)</label><input type="text" id="admin-s26p-plan-disc" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
                         <div><label class="text-gray-500 text-xs">기준 요금제 문구</label><input type="text" id="admin-s26p-plan" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
                         <div class="col-span-2 border-t border-dashed border-gray-200 my-1"></div>
-                        <div class="col-span-2"><label class="text-blue-600 text-[10px] font-bold">할인 조건 1</label><input type="text" id="admin-s26p-cond1" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
-                        <div class="col-span-2"><label class="text-blue-600 text-[10px] font-bold">할인 조건 2</label><input type="text" id="admin-s26p-cond2" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
-                        <div class="col-span-2"><label class="text-blue-600 text-[10px] font-bold">할인 조건 3</label><input type="text" id="admin-s26p-cond3" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
+                        <div class="col-span-2"><label class="text-ibk-accent text-[11px] font-bold">할인 조건 1</label><input type="text" id="admin-s26p-cond1" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
+                        <div class="col-span-2"><label class="text-ibk-accent text-[11px] font-bold">할인 조건 2</label><input type="text" id="admin-s26p-cond2" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
+                        <div class="col-span-2"><label class="text-ibk-accent text-[11px] font-bold">할인 조건 3</label><input type="text" id="admin-s26p-cond3" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
                     </div>
                 </div>
                 <!-- S26 -->
                 <div class="bg-white p-4 border border-gray-100 rounded-2xl shadow-sm">
-                    <h4 class="font-bold text-navy mb-3 border-b pb-2 text-sm">3. 갤럭시 S26 (그리드)</h4>
+                    <h4 class="font-bold text-gray-800 mb-3 border-b pb-2 text-sm">3. 갤럭시 S26 (그리드)</h4>
                     <div class="grid grid-cols-2 gap-3 text-sm">
                         <div><label class="text-gray-500 text-xs">출고가</label><input type="text" id="admin-s26-price" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
-                        <div><label class="text-magenta text-xs font-bold">추가지원금</label><input type="text" id="admin-s26-support" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
+                        <div><label class="text-ibk-blue text-xs font-bold">추가지원금</label><input type="text" id="admin-s26-support" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
                         <div><label class="text-gray-800 text-xs font-bold">기기값</label><input type="text" id="admin-s26-device" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
-                        <div><label class="text-blue-500 text-xs font-bold">할인 종류 문구</label><input type="text" id="admin-s26-discount" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
-                        <div><label class="text-magenta text-xs font-bold">월요금 (할인적용)</label><input type="text" id="admin-s26-plan-disc" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
+                        <div><label class="text-ibk-accent text-xs font-bold">할인 종류 문구</label><input type="text" id="admin-s26-discount" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
+                        <div><label class="text-ibk-blue text-xs font-bold">월요금 (할인적용)</label><input type="text" id="admin-s26-plan-disc" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
                         <div><label class="text-gray-500 text-xs">기준 요금제 문구</label><input type="text" id="admin-s26-plan" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
                         <div class="col-span-2 border-t border-dashed border-gray-200 my-1"></div>
-                        <div class="col-span-2"><label class="text-blue-600 text-[10px] font-bold">할인 조건 1</label><input type="text" id="admin-s26-cond1" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
-                        <div class="col-span-2"><label class="text-blue-600 text-[10px] font-bold">할인 조건 2</label><input type="text" id="admin-s26-cond2" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
-                        <div class="col-span-2"><label class="text-blue-600 text-[10px] font-bold">할인 조건 3</label><input type="text" id="admin-s26-cond3" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
-                    </div>
-                </div>
-                <!-- iPhone 17 Pro -->
-                <div class="bg-white p-4 border border-gray-100 rounded-2xl shadow-sm">
-                    <h4 class="font-bold text-navy mb-3 border-b pb-2 text-sm">4. 아이폰 17 프로 (그리드)</h4>
-                    <div class="grid grid-cols-2 gap-3 text-sm">
-                        <div><label class="text-gray-500 text-xs">출고가</label><input type="text" id="admin-ip17-price" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
-                        <div><label class="text-magenta text-xs font-bold">추가지원금</label><input type="text" id="admin-ip17-support" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
-                        <div><label class="text-gray-800 text-xs font-bold">기기값</label><input type="text" id="admin-ip17-device" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
-                        <div><label class="text-blue-500 text-xs font-bold">할인 종류 문구</label><input type="text" id="admin-ip17-discount" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
-                        <div><label class="text-magenta text-xs font-bold">월요금 (할인적용)</label><input type="text" id="admin-ip17-plan-disc" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
-                        <div><label class="text-gray-500 text-xs">기준 요금제 문구</label><input type="text" id="admin-ip17-plan" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
-                        <div class="col-span-2 border-t border-dashed border-gray-200 my-1"></div>
-                        <div class="col-span-2"><label class="text-blue-600 text-[10px] font-bold">할인 조건 1</label><input type="text" id="admin-ip17-cond1" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
-                        <div class="col-span-2"><label class="text-blue-600 text-[10px] font-bold">할인 조건 2</label><input type="text" id="admin-ip17-cond2" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
-                        <div class="col-span-2"><label class="text-blue-600 text-[10px] font-bold">할인 조건 3</label><input type="text" id="admin-ip17-cond3" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
+                        <div class="col-span-2"><label class="text-ibk-accent text-[11px] font-bold">할인 조건 1</label><input type="text" id="admin-s26-cond1" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
+                        <div class="col-span-2"><label class="text-ibk-accent text-[11px] font-bold">할인 조건 2</label><input type="text" id="admin-s26-cond2" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
+                        <div class="col-span-2"><label class="text-ibk-accent text-[11px] font-bold">할인 조건 3</label><input type="text" id="admin-s26-cond3" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
                     </div>
                 </div>
                 <!-- Galaxy Z Flip 7 -->
                 <div class="bg-white p-4 border border-gray-100 rounded-2xl shadow-sm">
-                    <h4 class="font-bold text-navy mb-3 border-b pb-2 text-sm">5. 갤럭시 Z플립7 (그리드)</h4>
+                    <h4 class="font-bold text-gray-800 mb-3 border-b pb-2 text-sm">4. 갤럭시 Z플립7 (그리드)</h4>
                     <div class="grid grid-cols-2 gap-3 text-sm">
                         <div><label class="text-gray-500 text-xs">출고가</label><input type="text" id="admin-zflip7-price" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
-                        <div><label class="text-magenta text-xs font-bold">추가지원금</label><input type="text" id="admin-zflip7-support" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
+                        <div><label class="text-ibk-blue text-xs font-bold">추가지원금</label><input type="text" id="admin-zflip7-support" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
                         <div><label class="text-gray-800 text-xs font-bold">기기값</label><input type="text" id="admin-zflip7-device" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
-                        <div><label class="text-blue-500 text-xs font-bold">할인 종류 문구</label><input type="text" id="admin-zflip7-discount" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
-                        <div><label class="text-magenta text-xs font-bold">월요금 (할인적용)</label><input type="text" id="admin-zflip7-plan-disc" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
+                        <div><label class="text-ibk-accent text-xs font-bold">할인 종류 문구</label><input type="text" id="admin-zflip7-discount" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
+                        <div><label class="text-ibk-blue text-xs font-bold">월요금 (할인적용)</label><input type="text" id="admin-zflip7-plan-disc" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
                         <div><label class="text-gray-500 text-xs">기준 요금제 문구</label><input type="text" id="admin-zflip7-plan" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
                         <div class="col-span-2 border-t border-dashed border-gray-200 my-1"></div>
-                        <div class="col-span-2"><label class="text-blue-600 text-[10px] font-bold">할인 조건 1</label><input type="text" id="admin-zflip7-cond1" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
-                        <div class="col-span-2"><label class="text-blue-600 text-[10px] font-bold">할인 조건 2</label><input type="text" id="admin-zflip7-cond2" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
-                        <div class="col-span-2"><label class="text-blue-600 text-[10px] font-bold">할인 조건 3</label><input type="text" id="admin-zflip7-cond3" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
+                        <div class="col-span-2"><label class="text-ibk-accent text-[11px] font-bold">할인 조건 1</label><input type="text" id="admin-zflip7-cond1" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
+                        <div class="col-span-2"><label class="text-ibk-accent text-[11px] font-bold">할인 조건 2</label><input type="text" id="admin-zflip7-cond2" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
+                        <div class="col-span-2"><label class="text-ibk-accent text-[11px] font-bold">할인 조건 3</label><input type="text" id="admin-zflip7-cond3" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
                     </div>
                 </div>
                 <!-- Galaxy Z Fold 7 -->
                 <div class="bg-white p-4 border border-gray-100 rounded-2xl shadow-sm">
-                    <h4 class="font-bold text-navy mb-3 border-b pb-2 text-sm">6. 갤럭시 Z폴드7 (그리드)</h4>
+                    <h4 class="font-bold text-gray-800 mb-3 border-b pb-2 text-sm">5. 갤럭시 Z폴드7 (그리드)</h4>
                     <div class="grid grid-cols-2 gap-3 text-sm">
                         <div><label class="text-gray-500 text-xs">출고가</label><input type="text" id="admin-zfold7-price" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
-                        <div><label class="text-magenta text-xs font-bold">추가지원금</label><input type="text" id="admin-zfold7-support" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
+                        <div><label class="text-ibk-blue text-xs font-bold">추가지원금</label><input type="text" id="admin-zfold7-support" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
                         <div><label class="text-gray-800 text-xs font-bold">기기값</label><input type="text" id="admin-zfold7-device" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
-                        <div><label class="text-blue-500 text-xs font-bold">할인 종류 문구</label><input type="text" id="admin-zfold7-discount" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
-                        <div><label class="text-magenta text-xs font-bold">월요금 (할인적용)</label><input type="text" id="admin-zfold7-plan-disc" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
+                        <div><label class="text-ibk-accent text-xs font-bold">할인 종류 문구</label><input type="text" id="admin-zfold7-discount" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
+                        <div><label class="text-ibk-blue text-xs font-bold">월요금 (할인적용)</label><input type="text" id="admin-zfold7-plan-disc" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
                         <div><label class="text-gray-500 text-xs">기준 요금제 문구</label><input type="text" id="admin-zfold7-plan" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
                         <div class="col-span-2 border-t border-dashed border-gray-200 my-1"></div>
-                        <div class="col-span-2"><label class="text-blue-600 text-[10px] font-bold">할인 조건 1</label><input type="text" id="admin-zfold7-cond1" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
-                        <div class="col-span-2"><label class="text-blue-600 text-[10px] font-bold">할인 조건 2</label><input type="text" id="admin-zfold7-cond2" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
-                        <div class="col-span-2"><label class="text-blue-600 text-[10px] font-bold">할인 조건 3</label><input type="text" id="admin-zfold7-cond3" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
+                        <div class="col-span-2"><label class="text-ibk-accent text-[11px] font-bold">할인 조건 1</label><input type="text" id="admin-zfold7-cond1" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
+                        <div class="col-span-2"><label class="text-ibk-accent text-[11px] font-bold">할인 조건 2</label><input type="text" id="admin-zfold7-cond2" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
+                        <div class="col-span-2"><label class="text-ibk-accent text-[11px] font-bold">할인 조건 3</label><input type="text" id="admin-zfold7-cond3" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
                     </div>
                 </div>
                 <!-- Galaxy Z Fold 5 -->
                 <div class="bg-white p-4 border border-gray-100 rounded-2xl shadow-sm">
-                    <h4 class="font-bold text-navy mb-3 border-b pb-2 text-sm">7. 갤럭시 Z폴드5 (그리드)</h4>
+                    <h4 class="font-bold text-gray-800 mb-3 border-b pb-2 text-sm">6. 갤럭시 Z폴드5 (그리드)</h4>
                     <div class="grid grid-cols-2 gap-3 text-sm">
                         <div><label class="text-gray-500 text-xs">출고가</label><input type="text" id="admin-zfold5-price" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
-                        <div><label class="text-magenta text-xs font-bold">추가지원금</label><input type="text" id="admin-zfold5-support" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
+                        <div><label class="text-ibk-blue text-xs font-bold">추가지원금</label><input type="text" id="admin-zfold5-support" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
                         <div><label class="text-gray-800 text-xs font-bold">기기값</label><input type="text" id="admin-zfold5-device" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
-                        <div><label class="text-blue-500 text-xs font-bold">할인 종류 문구</label><input type="text" id="admin-zfold5-discount" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
-                        <div><label class="text-magenta text-xs font-bold">월요금 (할인적용)</label><input type="text" id="admin-zfold5-plan-disc" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
+                        <div><label class="text-ibk-accent text-xs font-bold">할인 종류 문구</label><input type="text" id="admin-zfold5-discount" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
+                        <div><label class="text-ibk-blue text-xs font-bold">월요금 (할인적용)</label><input type="text" id="admin-zfold5-plan-disc" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
                         <div><label class="text-gray-500 text-xs">기준 요금제 문구</label><input type="text" id="admin-zfold5-plan" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
                         <div class="col-span-2 border-t border-dashed border-gray-200 my-1"></div>
-                        <div class="col-span-2"><label class="text-blue-600 text-[10px] font-bold">할인 조건 1</label><input type="text" id="admin-zfold5-cond1" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
-                        <div class="col-span-2"><label class="text-blue-600 text-[10px] font-bold">할인 조건 2</label><input type="text" id="admin-zfold5-cond2" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
-                        <div class="col-span-2"><label class="text-blue-600 text-[10px] font-bold">할인 조건 3</label><input type="text" id="admin-zfold5-cond3" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
+                        <div class="col-span-2"><label class="text-ibk-accent text-[11px] font-bold">할인 조건 1</label><input type="text" id="admin-zfold5-cond1" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
+                        <div class="col-span-2"><label class="text-ibk-accent text-[11px] font-bold">할인 조건 2</label><input type="text" id="admin-zfold5-cond2" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
+                        <div class="col-span-2"><label class="text-ibk-accent text-[11px] font-bold">할인 조건 3</label><input type="text" id="admin-zfold5-cond3" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
+                    </div>
+                </div>
+                <!-- iPhone 17 Pro Max -->
+                <div class="bg-white p-4 border border-gray-100 rounded-2xl shadow-sm">
+                    <h4 class="font-bold text-gray-800 mb-3 border-b pb-2 text-sm">7. 아이폰 17 프로맥스 (그리드)</h4>
+                    <div class="grid grid-cols-2 gap-3 text-sm">
+                        <div><label class="text-gray-500 text-xs">출고가</label><input type="text" id="admin-ip17pm-price" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
+                        <div><label class="text-ibk-blue text-xs font-bold">추가지원금</label><input type="text" id="admin-ip17pm-support" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
+                        <div><label class="text-gray-800 text-xs font-bold">기기값</label><input type="text" id="admin-ip17pm-device" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
+                        <div><label class="text-ibk-accent text-xs font-bold">할인 종류 문구</label><input type="text" id="admin-ip17pm-discount" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
+                        <div><label class="text-ibk-blue text-xs font-bold">월요금 (할인적용)</label><input type="text" id="admin-ip17pm-plan-disc" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
+                        <div><label class="text-gray-500 text-xs">기준 요금제 문구</label><input type="text" id="admin-ip17pm-plan" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
+                        <div class="col-span-2 border-t border-dashed border-gray-200 my-1"></div>
+                        <div class="col-span-2"><label class="text-ibk-accent text-[11px] font-bold">할인 조건 1</label><input type="text" id="admin-ip17pm-cond1" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
+                        <div class="col-span-2"><label class="text-ibk-accent text-[11px] font-bold">할인 조건 2</label><input type="text" id="admin-ip17pm-cond2" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
+                        <div class="col-span-2"><label class="text-ibk-accent text-[11px] font-bold">할인 조건 3</label><input type="text" id="admin-ip17pm-cond3" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
+                    </div>
+                </div>
+                <!-- iPhone 17 Pro -->
+                <div class="bg-white p-4 border border-gray-100 rounded-2xl shadow-sm">
+                    <h4 class="font-bold text-gray-800 mb-3 border-b pb-2 text-sm">8. 아이폰 17 프로 (그리드)</h4>
+                    <div class="grid grid-cols-2 gap-3 text-sm">
+                        <div><label class="text-gray-500 text-xs">출고가</label><input type="text" id="admin-ip17-price" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
+                        <div><label class="text-ibk-blue text-xs font-bold">추가지원금</label><input type="text" id="admin-ip17-support" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
+                        <div><label class="text-gray-800 text-xs font-bold">기기값</label><input type="text" id="admin-ip17-device" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
+                        <div><label class="text-ibk-accent text-xs font-bold">할인 종류 문구</label><input type="text" id="admin-ip17-discount" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
+                        <div><label class="text-ibk-blue text-xs font-bold">월요금 (할인적용)</label><input type="text" id="admin-ip17-plan-disc" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
+                        <div><label class="text-gray-500 text-xs">기준 요금제 문구</label><input type="text" id="admin-ip17-plan" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
+                        <div class="col-span-2 border-t border-dashed border-gray-200 my-1"></div>
+                        <div class="col-span-2"><label class="text-ibk-accent text-[11px] font-bold">할인 조건 1</label><input type="text" id="admin-ip17-cond1" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
+                        <div class="col-span-2"><label class="text-ibk-accent text-[11px] font-bold">할인 조건 2</label><input type="text" id="admin-ip17-cond2" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
+                        <div class="col-span-2"><label class="text-ibk-accent text-[11px] font-bold">할인 조건 3</label><input type="text" id="admin-ip17-cond3" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
+                    </div>
+                </div>
+                <!-- iPhone 17 -->
+                <div class="bg-white p-4 border border-gray-100 rounded-2xl shadow-sm">
+                    <h4 class="font-bold text-gray-800 mb-3 border-b pb-2 text-sm">9. 아이폰 17 (그리드)</h4>
+                    <div class="grid grid-cols-2 gap-3 text-sm">
+                        <div><label class="text-gray-500 text-xs">출고가</label><input type="text" id="admin-ip17base-price" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
+                        <div><label class="text-ibk-blue text-xs font-bold">추가지원금</label><input type="text" id="admin-ip17base-support" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
+                        <div><label class="text-gray-800 text-xs font-bold">기기값</label><input type="text" id="admin-ip17base-device" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
+                        <div><label class="text-ibk-accent text-xs font-bold">할인 종류 문구</label><input type="text" id="admin-ip17base-discount" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
+                        <div><label class="text-ibk-blue text-xs font-bold">월요금 (할인적용)</label><input type="text" id="admin-ip17base-plan-disc" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
+                        <div><label class="text-gray-500 text-xs">기준 요금제 문구</label><input type="text" id="admin-ip17base-plan" class="w-full border-gray-200 rounded-lg p-2 text-xs"></div>
+                        <div class="col-span-2 border-t border-dashed border-gray-200 my-1"></div>
+                        <div class="col-span-2"><label class="text-ibk-accent text-[11px] font-bold">할인 조건 1</label><input type="text" id="admin-ip17base-cond1" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
+                        <div class="col-span-2"><label class="text-ibk-accent text-[11px] font-bold">할인 조건 2</label><input type="text" id="admin-ip17base-cond2" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
+                        <div class="col-span-2"><label class="text-ibk-accent text-[11px] font-bold">할인 조건 3</label><input type="text" id="admin-ip17base-cond3" class="w-full border-gray-200 rounded-lg p-1.5 text-xs"></div>
                     </div>
                 </div>
             </div>
             <div class="bg-white p-4 md:p-5 border-t border-gray-100 flex gap-3 shrink-0 rounded-b-3xl">
                 <button onclick="closeAdminModal()" class="flex-1 py-3 bg-gray-100 text-gray-700 rounded-xl font-bold hover:bg-gray-200 transition-colors">취소</button>
-                <button onclick="saveAdminData()" class="flex-[2] py-3 bg-navy text-white rounded-xl font-bold hover:bg-gray-800 shadow-lg transition-colors">Firebase 실시간 저장</button>
+                <button onclick="saveAdminData()" class="flex-[2] py-3 bg-ibk-blue text-white rounded-xl font-bold hover:bg-ibk-hover shadow-lg transition-colors">Firebase 실시간 저장</button>
             </div>
         </div>
     </div>
@@ -569,7 +660,7 @@
         <div class="bg-white rounded-3xl p-6 max-w-xs w-full text-center shadow-2xl transform scale-95 transition-all duration-200" id="customAlertBox">
             <div class="text-4xl mb-4 mt-2" id="customAlertIcon"></div>
             <p class="text-gray-800 font-bold mb-6 whitespace-pre-line leading-relaxed" id="customAlertMessage"></p>
-            <button class="w-full bg-navy text-white font-bold py-3.5 rounded-xl hover:bg-gray-800 transition-colors shadow-md" onclick="closeCustomAlert()">확인</button>
+            <button class="w-full bg-ibk-blue text-white font-bold py-3.5 rounded-xl hover:bg-ibk-hover transition-colors shadow-md" onclick="closeCustomAlert()">확인</button>
         </div>
     </div>
     <!-- END: Custom Alert Modal -->
@@ -589,7 +680,7 @@
             appId: "1:765948743764:web:d870382bb2142be3009dc1",
             measurementId: "G-79WSKK8KFR"
         };
-        // ★ AGC화인테크노 전용 DB 경로 (기존 데이터와 연결)
+        // ★ 기존 데이터와 연결
         const appId = 'hanbit-agcft-v1'; 
         
         let app, auth, db;
@@ -605,10 +696,12 @@
             s26u: { price: "1,698,400원", support: "- 500,000원", device: "1,198,400원", discount: "선택약정 25%할인", plan_disc: "월 63,750원", plan: "(85요금제 기준)", ...defaultConds },
             s26p: { price: "1,353,000원", support: "- 353,000원", device: "1,000,000원", discount: "선택약정 25%할인", plan_disc: "월 63,750원", plan: "(85요금제 기준)", ...defaultConds },
             s26: { price: "1,155,000원", support: "- 155,000원", device: "1,000,000원", discount: "선택약정 25%할인", plan_disc: "월 45,750원", plan: "(61요금제 기준)", ...defaultConds },
-            ip17: { price: "1,550,000원", support: "- 250,000원", device: "1,300,000원", discount: "선택약정 25%할인", plan_disc: "월 63,750원", plan: "(85요금제 기준)", ...defaultConds },
             zflip7: { price: "1,399,200원", support: "- 399,200원", device: "1,000,000원", discount: "선택약정 25%할인", plan_disc: "월 63,750원", plan: "(85요금제 기준)", ...defaultConds },
             zfold7: { price: "2,097,700원", support: "- 500,000원", device: "1,597,700원", discount: "선택약정 25%할인", plan_disc: "월 63,750원", plan: "(85요금제 기준)", ...defaultConds },
-            zfold5: { price: "1,989,800원", support: "- 1,000,000원", device: "989,800원", discount: "선택약정 25%할인", plan_disc: "월 63,750원", plan: "(85요금제 기준)", ...defaultConds }
+            zfold5: { price: "1,989,800원", support: "- 1,000,000원", device: "989,800원", discount: "선택약정 25%할인", plan_disc: "월 63,750원", plan: "(85요금제 기준)", ...defaultConds },
+            ip17pm: { price: "1,900,000원", support: "- 300,000원", device: "1,600,000원", discount: "선택약정 25%할인", plan_disc: "월 63,750원", plan: "(85요금제 기준)", ...defaultConds },
+            ip17: { price: "1,550,000원", support: "- 250,000원", device: "1,300,000원", discount: "선택약정 25%할인", plan_disc: "월 63,750원", plan: "(85요금제 기준)", ...defaultConds },
+            ip17base: { price: "1,250,000원", support: "- 200,000원", device: "1,050,000원", discount: "선택약정 25%할인", plan_disc: "월 63,750원", plan: "(85요금제 기준)", ...defaultConds }
         };
 
         // --- Custom Alert Logic ---
@@ -666,10 +759,12 @@
                 mapData('s26u', window.deviceData.s26u);
                 mapData('s26p', window.deviceData.s26p);
                 mapData('s26', window.deviceData.s26);
-                mapData('ip17', window.deviceData.ip17);
                 mapData('zflip7', window.deviceData.zflip7);
                 mapData('zfold7', window.deviceData.zfold7);
                 mapData('zfold5', window.deviceData.zfold5);
+                mapData('ip17pm', window.deviceData.ip17pm);
+                mapData('ip17', window.deviceData.ip17);
+                mapData('ip17base', window.deviceData.ip17base);
             } catch(e){}
         };
 
@@ -704,10 +799,12 @@
                     setAdminVal('s26u', window.deviceData.s26u);
                     setAdminVal('s26p', window.deviceData.s26p);
                     setAdminVal('s26', window.deviceData.s26);
-                    setAdminVal('ip17', window.deviceData.ip17);
                     setAdminVal('zflip7', window.deviceData.zflip7);
                     setAdminVal('zfold7', window.deviceData.zfold7);
                     setAdminVal('zfold5', window.deviceData.zfold5);
+                    setAdminVal('ip17pm', window.deviceData.ip17pm);
+                    setAdminVal('ip17', window.deviceData.ip17);
+                    setAdminVal('ip17base', window.deviceData.ip17base);
                     
                     document.getElementById('adminModal').classList.remove('hidden'); 
                 });
@@ -734,10 +831,12 @@
             window.deviceData.s26u = { ...window.deviceData.s26u, ...getAdminVal('s26u') };
             window.deviceData.s26p = { ...window.deviceData.s26p, ...getAdminVal('s26p') };
             window.deviceData.s26 = { ...window.deviceData.s26, ...getAdminVal('s26') };
-            window.deviceData.ip17 = { ...window.deviceData.ip17, ...getAdminVal('ip17') };
             window.deviceData.zflip7 = { ...window.deviceData.zflip7, ...getAdminVal('zflip7') };
             window.deviceData.zfold7 = { ...window.deviceData.zfold7, ...getAdminVal('zfold7') };
             window.deviceData.zfold5 = { ...window.deviceData.zfold5, ...getAdminVal('zfold5') };
+            window.deviceData.ip17pm = { ...window.deviceData.ip17pm, ...getAdminVal('ip17pm') };
+            window.deviceData.ip17 = { ...window.deviceData.ip17, ...getAdminVal('ip17') };
+            window.deviceData.ip17base = { ...window.deviceData.ip17base, ...getAdminVal('ip17base') };
             
             window.renderDevices(); 
 
