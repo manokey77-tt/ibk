@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>IBK기업은행 임직원 전용 유플러스 특판</title>
-    <!-- 폰트: Noto Sans KR -->
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- 폰트: Noto Sans KR (기본) & Nanum Gothic Coding (영수증용) -->
+    <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic+Coding:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
     <!-- 아이콘: FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Tailwind CSS (CDN) -->
@@ -22,7 +22,8 @@
                     },
                     fontFamily: {
                         sans: ['"Noto Sans KR"', 'sans-serif'],
-                        mono: ['"Courier New"', 'Courier', 'monospace']
+                        mono: ['"Courier New"', 'Courier', 'monospace'],
+                        receipt: ['"Nanum Gothic Coding"', 'monospace'] // 영수증 전용 폰트 추가
                     }
                 }
             }
@@ -44,12 +45,21 @@
             height: 10px;
             margin-bottom: -10px;
         }
+        /* Custom Toast Animation */
+        .toast-enter { transform: translate(-50%, 0); opacity: 1; }
+        .toast-leave { transform: translate(-50%, -20px); opacity: 0; pointer-events: none; }
     </style>
 </head>
 <body class="bg-gray-bg text-gray-800 antialiased">
 
+    <!-- [토스트 알림 UI (alert 대체)] -->
+    <div id="custom-toast" class="fixed top-5 left-1/2 transform -translate-x-1/2 px-6 py-3 rounded-full shadow-2xl z-[100] font-bold transition-all duration-300 hidden opacity-0 -translate-y-10 flex items-center gap-3">
+        <i id="custom-toast-icon" class="fas fa-info-circle"></i>
+        <span id="custom-toast-msg">알림 메시지</span>
+    </div>
+
     <!-- [섹션 1: 메인 타이틀] -->
-    <header class="text-white pt-20 pb-16 px-4 text-center relative overflow-hidden bg-ibk-blue" style="background-image: url('mainbanner.jpg'); background-size: cover; background-position: center;">
+    <header class="text-white pt-20 pb-16 px-4 text-center relative overflow-hidden bg-ibk-blue" style="background-image: url('https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=1920&q=80'); background-size: cover; background-position: center;">
         <div class="absolute inset-0 bg-ibk-blue bg-opacity-80"></div>
         <div class="max-w-4xl mx-auto relative z-10">
             <span class="inline-block py-1 px-3 rounded-full bg-ibk-accent text-sm font-bold mb-4 animate-pulse">IBK기업은행 임직원 단독 혜택</span>
@@ -197,27 +207,70 @@
                 <button onclick="openModal('아이폰17 프로')" class="w-full py-2 bg-gray-800 text-white rounded-lg text-sm hover:bg-ibk-accent transition-colors">상담 신청</button>
             </div>
 
-            <!-- Kids Phone -->
-            <div class="bg-white rounded-2xl shadow p-5 border border-gray-100 flex flex-col relative">
-                <span class="absolute top-2 left-2 bg-ibk-accent text-white text-[10px] px-2 py-1 rounded font-bold z-10">기기값 무료!</span>
-                <div class="h-40 bg-gray-50 rounded-xl mb-4 flex items-center justify-center p-2"><img src="kidsphone2.jpg" alt="무너에디션2 키즈폰" class="w-full h-full object-contain mix-blend-darken"></div>
-                <h3 class="font-bold text-lg mb-3 text-center text-ibk-accent">무너에디션2 키즈폰</h3>
+            <!-- 갤럭시 Z플립7 -->
+            <div class="bg-white rounded-2xl shadow p-5 border border-gray-100 flex flex-col">
+                <div class="h-40 bg-gray-50 rounded-xl mb-4 flex items-center justify-center overflow-hidden p-2"><img src="zflip7.jpg" alt="갤럭시 Z플립7" class="w-full h-full object-contain mix-blend-darken"></div>
+                <h3 class="font-bold text-lg mb-3 text-center">갤럭시 Z플립7</h3>
                 <div class="text-sm space-y-2 mb-4 flex-grow border-t border-gray-100 py-3">
-                    <div class="flex justify-between"><span class="text-gray-500">출고가</span><span class="line-through text-gray-400" id="val-kids-price">319,000원</span></div>
-                    <div class="flex justify-between"><span class="text-ibk-accent font-bold">추가지원금</span><span class="text-ibk-accent font-bold" id="val-kids-support">319,000원</span></div>
-                    <div class="flex justify-between"><span class="text-gray-700 font-bold">기기값</span><span class="font-bold" id="val-kids-device">0원</span></div>
-                    <div class="flex justify-between"><span class="text-gray-500">요금제</span><span id="val-kids-plan">29,000원</span></div>
+                    <div class="flex justify-between"><span class="text-gray-500">출고가</span><span class="line-through text-gray-400" id="val-zflip7-price">1,399,200원</span></div>
+                    <div class="flex justify-between"><span class="text-ibk-accent font-bold">추가지원금</span><span class="text-ibk-accent font-bold" id="val-zflip7-support">399,200원</span></div>
+                    <div class="flex justify-between"><span class="text-gray-700 font-bold">기기값</span><span class="font-bold" id="val-zflip7-device">1,000,000원</span></div>
+                    <div class="flex justify-between"><span class="text-gray-500">요금제</span><span id="val-zflip7-plan">85,000원</span></div>
                 </div>
                 <!-- 할인 조건 -->
                 <div class="bg-blue-50 p-3 rounded-lg text-[11px] text-gray-700 border border-blue-100 mb-4 text-left leading-tight">
                     <p class="font-bold text-ibk-blue mb-1"><i class="fas fa-check text-blue-500"></i> 할인 조건</p>
                     <ul class="list-decimal pl-4 space-y-1">
-                        <li id="val-kids-cond1">요금제 6개월 유지</li>
-                        <li id="val-kids-cond2">부가 서비스 3개월 유지_부가 서비스명, 월 1,234원</li>
-                        <li id="val-kids-cond3">보험 서비스 3개월 유지_보험 서비스명, 월 1,234원</li>
+                        <li id="val-zflip7-cond1">요금제 6개월 유지</li>
+                        <li id="val-zflip7-cond2">부가 서비스 3개월 유지_부가 서비스명, 월 1,234원</li>
+                        <li id="val-zflip7-cond3">보험 서비스 3개월 유지_보험 서비스명, 월 1,234원</li>
                     </ul>
                 </div>
-                <button onclick="openModal('키즈폰')" class="w-full py-2 bg-gray-800 text-white rounded-lg text-sm hover:bg-ibk-accent transition-colors">상담 신청</button>
+                <button onclick="openModal('갤럭시 Z플립7')" class="w-full py-2 bg-gray-800 text-white rounded-lg text-sm hover:bg-ibk-accent transition-colors">상담 신청</button>
+            </div>
+
+            <!-- 갤럭시 Z폴드7 -->
+            <div class="bg-white rounded-2xl shadow p-5 border border-gray-100 flex flex-col">
+                <div class="h-40 bg-gray-50 rounded-xl mb-4 flex items-center justify-center overflow-hidden p-2"><img src="zfold7.jpg" alt="갤럭시 Z폴드7" class="w-full h-full object-contain mix-blend-darken"></div>
+                <h3 class="font-bold text-lg mb-3 text-center">갤럭시 Z폴드7</h3>
+                <div class="text-sm space-y-2 mb-4 flex-grow border-t border-gray-100 py-3">
+                    <div class="flex justify-between"><span class="text-gray-500">출고가</span><span class="line-through text-gray-400" id="val-zfold7-price">2,097,700원</span></div>
+                    <div class="flex justify-between"><span class="text-ibk-accent font-bold">추가지원금</span><span class="text-ibk-accent font-bold" id="val-zfold7-support">597,700원</span></div>
+                    <div class="flex justify-between"><span class="text-gray-700 font-bold">기기값</span><span class="font-bold" id="val-zfold7-device">1,500,000원</span></div>
+                    <div class="flex justify-between"><span class="text-gray-500">요금제</span><span id="val-zfold7-plan">85,000원</span></div>
+                </div>
+                <!-- 할인 조건 -->
+                <div class="bg-blue-50 p-3 rounded-lg text-[11px] text-gray-700 border border-blue-100 mb-4 text-left leading-tight">
+                    <p class="font-bold text-ibk-blue mb-1"><i class="fas fa-check text-blue-500"></i> 할인 조건</p>
+                    <ul class="list-decimal pl-4 space-y-1">
+                        <li id="val-zfold7-cond1">요금제 6개월 유지</li>
+                        <li id="val-zfold7-cond2">부가 서비스 3개월 유지_부가 서비스명, 월 1,234원</li>
+                        <li id="val-zfold7-cond3">보험 서비스 3개월 유지_보험 서비스명, 월 1,234원</li>
+                    </ul>
+                </div>
+                <button onclick="openModal('갤럭시 Z폴드7')" class="w-full py-2 bg-gray-800 text-white rounded-lg text-sm hover:bg-ibk-accent transition-colors">상담 신청</button>
+            </div>
+
+            <!-- 갤럭시 Z폴드5 -->
+            <div class="bg-white rounded-2xl shadow p-5 border border-gray-100 flex flex-col">
+                <div class="h-40 bg-gray-50 rounded-xl mb-4 flex items-center justify-center overflow-hidden p-2"><img src="zfold5.jpg" alt="갤럭시 Z폴드5" class="w-full h-full object-contain mix-blend-darken"></div>
+                <h3 class="font-bold text-lg mb-3 text-center">갤럭시 Z폴드5</h3>
+                <div class="text-sm space-y-2 mb-4 flex-grow border-t border-gray-100 py-3">
+                    <div class="flex justify-between"><span class="text-gray-500">출고가</span><span class="line-through text-gray-400" id="val-zfold5-price">2,097,700원</span></div>
+                    <div class="flex justify-between"><span class="text-ibk-accent font-bold">추가지원금</span><span class="text-ibk-accent font-bold" id="val-zfold5-support">1,097,700원</span></div>
+                    <div class="flex justify-between"><span class="text-gray-700 font-bold">기기값</span><span class="font-bold" id="val-zfold5-device">1,000,000원</span></div>
+                    <div class="flex justify-between"><span class="text-gray-500">요금제</span><span id="val-zfold5-plan">85,000원</span></div>
+                </div>
+                <!-- 할인 조건 -->
+                <div class="bg-blue-50 p-3 rounded-lg text-[11px] text-gray-700 border border-blue-100 mb-4 text-left leading-tight">
+                    <p class="font-bold text-ibk-blue mb-1"><i class="fas fa-check text-blue-500"></i> 할인 조건</p>
+                    <ul class="list-decimal pl-4 space-y-1">
+                        <li id="val-zfold5-cond1">요금제 6개월 유지</li>
+                        <li id="val-zfold5-cond2">부가 서비스 3개월 유지_부가 서비스명, 월 1,234원</li>
+                        <li id="val-zfold5-cond3">보험 서비스 3개월 유지_보험 서비스명, 월 1,234원</li>
+                    </ul>
+                </div>
+                <button onclick="openModal('갤럭시 Z폴드5')" class="w-full py-2 bg-gray-800 text-white rounded-lg text-sm hover:bg-ibk-accent transition-colors">상담 신청</button>
             </div>
         </div>
     </section>
@@ -230,10 +283,10 @@
         <div class="max-w-md mx-auto mt-8 bg-white pt-8 pb-4 px-6 shadow-2xl relative">
             <div class="receipt-edge absolute top-0 left-0 w-full"></div>
             <div class="text-center border-b-2 border-dashed border-gray-300 pb-6 mb-6">
-                <h3 class="font-mono text-2xl font-bold text-gray-800">U+ 가족 결합 영수증</h3>
-                <p class="font-mono text-gray-500 text-sm mt-1">새 폰 구매 없이 통신사 이동 혜택</p>
+                <h3 class="font-receipt text-2xl font-bold text-gray-800">U+ 가족 결합 영수증</h3>
+                <p class="font-receipt text-gray-500 text-sm mt-1">새 폰 구매 없이 통신사 이동 혜택</p>
             </div>
-            <div class="font-mono text-gray-700 space-y-5 mb-6">
+            <div class="font-receipt text-gray-700 space-y-5 mb-6 text-sm md:text-base tracking-tighter">
                 <div>
                     <div class="flex justify-between"><span>성인 휴대폰 (2명)</span><span>136,500원</span></div>
                     <div class="text-xs text-gray-500 text-right mt-1">인당 68,250원</div>
@@ -246,7 +299,7 @@
                 <div class="flex justify-between text-ibk-blue font-bold pt-2"><span>인터넷 500M + TV</span><span>36,300원</span></div>
             </div>
             <div class="border-t-4 border-gray-800 pt-4 mb-4">
-                <div class="flex justify-between items-end"><span class="font-mono font-bold text-gray-800">4인가족 월 청구액</span><span class="font-mono text-3xl font-black text-ibk-blue">172,800원</span></div>
+                <div class="flex justify-between items-end"><span class="font-receipt font-bold text-gray-800">4인가족 월 청구액</span><span class="font-receipt text-3xl font-black text-ibk-blue">172,800원</span></div>
             </div>
             <div class="bg-yellow-100 p-4 rounded text-center border border-yellow-300 mt-6"><p class="text-yellow-800 font-bold">★ 가입 즉시 특별 현금 지원금 지급 ★</p></div>
             <div class="receipt-edge-bottom absolute bottom-0 left-0 w-full"></div>
@@ -292,29 +345,30 @@
                 <div>
                     <label class="block text-sm font-bold text-gray-700 mb-1">현재 통신사</label>
                     <div class="flex gap-2 text-sm">
-                        <label class="flex-1 text-center cursor-pointer"><input type="radio" name="carrier" value="SKT" class="peer hidden" required><div class="border rounded-lg py-2 peer-checked:bg-ibk-accent peer-checked:text-white peer-checked:border-ibk-accent">SKT</div></label>
-                        <label class="flex-1 text-center cursor-pointer"><input type="radio" name="carrier" value="KT" class="peer hidden"><div class="border rounded-lg py-2 peer-checked:bg-ibk-accent peer-checked:text-white peer-checked:border-ibk-accent">KT</div></label>
-                        <label class="flex-1 text-center cursor-pointer"><input type="radio" name="carrier" value="LGU+" class="peer hidden"><div class="border rounded-lg py-2 peer-checked:bg-ibk-accent peer-checked:text-white peer-checked:border-ibk-accent">LGU+</div></label>
-                        <label class="flex-1 text-center cursor-pointer"><input type="radio" name="carrier" value="알뜰폰" class="peer hidden"><div class="border rounded-lg py-2 peer-checked:bg-ibk-accent peer-checked:text-white peer-checked:border-ibk-accent">알뜰폰</div></label>
+                        <label class="flex-1 text-center cursor-pointer"><input type="radio" name="carrier" value="SKT" class="peer hidden" required><div class="border rounded-lg py-2 peer-checked:bg-ibk-accent peer-checked:text-white peer-checked:border-ibk-accent transition-colors">SKT</div></label>
+                        <label class="flex-1 text-center cursor-pointer"><input type="radio" name="carrier" value="KT" class="peer hidden"><div class="border rounded-lg py-2 peer-checked:bg-ibk-accent peer-checked:text-white peer-checked:border-ibk-accent transition-colors">KT</div></label>
+                        <label class="flex-1 text-center cursor-pointer"><input type="radio" name="carrier" value="LGU+" class="peer hidden"><div class="border rounded-lg py-2 peer-checked:bg-ibk-accent peer-checked:text-white peer-checked:border-ibk-accent transition-colors">LGU+</div></label>
+                        <label class="flex-1 text-center cursor-pointer"><input type="radio" name="carrier" value="알뜰폰" class="peer hidden"><div class="border rounded-lg py-2 peer-checked:bg-ibk-accent peer-checked:text-white peer-checked:border-ibk-accent transition-colors">알뜰폰</div></label>
                     </div>
                 </div>
                 <div>
                     <label class="block text-sm font-bold text-gray-700 mb-1">관심 모델</label>
-                    <select id="modelSelect" class="w-full border rounded-lg px-4 py-2 bg-white">
+                    <select id="modelSelect" class="w-full border rounded-lg px-4 py-2 bg-white outline-none focus:ring-2 focus:ring-ibk-accent">
                         <option value="갤럭시 S26 울트라">갤럭시 S26 울트라</option><option value="갤럭시 S26+">갤럭시 S26+</option>
                         <option value="갤럭시 S26">갤럭시 S26</option><option value="아이폰17 프로">아이폰17 프로</option>
-                        <option value="키즈폰">무너에디션2 키즈폰</option><option value="단말기 없이 요금할인/결합">결합형(110만원 지원)</option>
+                        <option value="갤럭시 Z플립7">갤럭시 Z플립7</option><option value="갤럭시 Z폴드7">갤럭시 Z폴드7</option>
+                        <option value="갤럭시 Z폴드5">갤럭시 Z폴드5</option><option value="단말기 없이 요금할인/결합">결합형(110만원 지원)</option>
                     </select>
                 </div>
                 <div>
                     <label class="block text-sm font-bold text-gray-700 mb-1">통화 가능 시간대</label>
-                    <select id="timeSelect" class="w-full border rounded-lg px-4 py-2 bg-white">
+                    <select id="timeSelect" class="w-full border rounded-lg px-4 py-2 bg-white outline-none focus:ring-2 focus:ring-ibk-accent">
                         <option value="아무때나">아무때나 가능</option><option value="오전">오전</option><option value="오후">오후</option><option value="저녁">퇴근 후</option>
                     </select>
                 </div>
                 <div class="mt-5 text-center">
                     <p class="text-sm font-bold text-ibk-accent mb-2 bg-sky-50 py-2 rounded-lg border border-sky-100"><i class="fas fa-info-circle"></i> 상담하기 누르신 후에 입력창을 길게 눌러서 '붙여넣기' 하세요</p>
-                    <button type="submit" class="w-full bg-yellow-400 text-yellow-900 font-bold py-3 rounded-xl flex items-center justify-center gap-2"><i class="fas fa-comment"></i> 카카오 채팅 상담하기</button>
+                    <button type="submit" class="w-full bg-yellow-400 text-yellow-900 font-bold py-3 rounded-xl flex items-center justify-center gap-2 hover:bg-yellow-500 transition-colors"><i class="fas fa-comment"></i> 카카오 채팅 상담하기</button>
                 </div>
             </form>
         </div>
@@ -322,14 +376,14 @@
 
     <!-- [관리자 이메일 인증 모달] -->
     <div id="passwordModal" class="fixed inset-0 bg-black bg-opacity-80 z-[70] hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-sm w-full">
+        <div class="bg-white rounded-2xl max-w-sm w-full transform transition-all relative">
             <div class="bg-ibk-blue py-4 px-6 flex justify-between text-white rounded-t-2xl"><h3 class="font-bold"><i class="fas fa-lock"></i> 관리자 로그인</h3><button onclick="closePasswordModal()"><i class="fas fa-times"></i></button></div>
             <div class="p-6">
                 <p class="text-sm text-gray-600 mb-4">Firebase에 등록된 계정으로 로그인하세요.</p>
-                <input type="email" id="adminEmailInput" class="w-full border rounded-lg px-4 py-3 mb-3" placeholder="이메일 (예: admin@hbit.com)">
-                <input type="password" id="adminPasswordInput" class="w-full border rounded-lg px-4 py-3 mb-2" placeholder="비밀번호" onkeypress="if(event.key==='Enter') checkAdminPassword()">
+                <input type="email" id="adminEmailInput" class="w-full border rounded-lg px-4 py-3 mb-3 outline-none focus:ring-2 focus:ring-ibk-accent" placeholder="이메일 (예: admin@hbit.com)">
+                <input type="password" id="adminPasswordInput" class="w-full border rounded-lg px-4 py-3 mb-2 outline-none focus:ring-2 focus:ring-ibk-accent" placeholder="비밀번호" onkeypress="if(event.key==='Enter') checkAdminPassword()">
                 <p id="passwordErrorMsg" class="text-red-500 text-xs hidden mb-4">로그인 실패: 이메일이나 비밀번호를 확인하세요.</p>
-                <button onclick="checkAdminPassword()" class="w-full bg-ibk-blue text-white font-bold py-3 rounded-xl mt-2">안전하게 로그인</button>
+                <button onclick="checkAdminPassword()" class="w-full bg-ibk-blue text-white font-bold py-3 rounded-xl mt-2 hover:bg-ibk-hover transition-colors">안전하게 로그인</button>
             </div>
         </div>
     </div>
@@ -396,24 +450,52 @@
                         <div class="col-span-2"><label class="text-blue-600 text-xs font-bold">할인 조건 3</label><input type="text" id="admin-ip17-cond3" class="w-full border rounded p-2 text-xs"></div>
                     </div>
                 </div>
-                <!-- Kids -->
+                <!-- Z Flip 7 -->
                 <div class="bg-white p-4 border rounded-xl shadow-sm">
-                    <h4 class="font-bold text-ibk-blue mb-3 border-b pb-2">5. 무너키즈폰</h4>
+                    <h4 class="font-bold text-ibk-blue mb-3 border-b pb-2">5. 갤럭시 Z플립7</h4>
                     <div class="grid grid-cols-2 gap-4 text-sm">
-                        <div><label class="text-gray-500 text-xs">출고가</label><input type="text" id="admin-kids-price" class="w-full border rounded p-2"></div>
-                        <div><label class="text-ibk-accent text-xs font-bold">추가지원금</label><input type="text" id="admin-kids-support" class="w-full border rounded p-2"></div>
-                        <div><label class="text-gray-800 text-xs font-bold">기기값</label><input type="text" id="admin-kids-device" class="w-full border rounded p-2"></div>
-                        <div><label class="text-gray-500 text-xs">요금제</label><input type="text" id="admin-kids-plan" class="w-full border rounded p-2"></div>
+                        <div><label class="text-gray-500 text-xs">출고가</label><input type="text" id="admin-zflip7-price" class="w-full border rounded p-2"></div>
+                        <div><label class="text-ibk-accent text-xs font-bold">추가지원금</label><input type="text" id="admin-zflip7-support" class="w-full border rounded p-2"></div>
+                        <div><label class="text-gray-800 text-xs font-bold">기기값</label><input type="text" id="admin-zflip7-device" class="w-full border rounded p-2"></div>
+                        <div><label class="text-gray-500 text-xs">요금제</label><input type="text" id="admin-zflip7-plan" class="w-full border rounded p-2"></div>
                         <div class="col-span-2 border-t border-dashed my-1"></div>
-                        <div class="col-span-2"><label class="text-blue-600 text-xs font-bold">할인 조건 1</label><input type="text" id="admin-kids-cond1" class="w-full border rounded p-2 text-xs"></div>
-                        <div class="col-span-2"><label class="text-blue-600 text-xs font-bold">할인 조건 2</label><input type="text" id="admin-kids-cond2" class="w-full border rounded p-2 text-xs"></div>
-                        <div class="col-span-2"><label class="text-blue-600 text-xs font-bold">할인 조건 3</label><input type="text" id="admin-kids-cond3" class="w-full border rounded p-2 text-xs"></div>
+                        <div class="col-span-2"><label class="text-blue-600 text-xs font-bold">할인 조건 1</label><input type="text" id="admin-zflip7-cond1" class="w-full border rounded p-2 text-xs"></div>
+                        <div class="col-span-2"><label class="text-blue-600 text-xs font-bold">할인 조건 2</label><input type="text" id="admin-zflip7-cond2" class="w-full border rounded p-2 text-xs"></div>
+                        <div class="col-span-2"><label class="text-blue-600 text-xs font-bold">할인 조건 3</label><input type="text" id="admin-zflip7-cond3" class="w-full border rounded p-2 text-xs"></div>
+                    </div>
+                </div>
+                <!-- Z Fold 7 -->
+                <div class="bg-white p-4 border rounded-xl shadow-sm">
+                    <h4 class="font-bold text-ibk-blue mb-3 border-b pb-2">6. 갤럭시 Z폴드7</h4>
+                    <div class="grid grid-cols-2 gap-4 text-sm">
+                        <div><label class="text-gray-500 text-xs">출고가</label><input type="text" id="admin-zfold7-price" class="w-full border rounded p-2"></div>
+                        <div><label class="text-ibk-accent text-xs font-bold">추가지원금</label><input type="text" id="admin-zfold7-support" class="w-full border rounded p-2"></div>
+                        <div><label class="text-gray-800 text-xs font-bold">기기값</label><input type="text" id="admin-zfold7-device" class="w-full border rounded p-2"></div>
+                        <div><label class="text-gray-500 text-xs">요금제</label><input type="text" id="admin-zfold7-plan" class="w-full border rounded p-2"></div>
+                        <div class="col-span-2 border-t border-dashed my-1"></div>
+                        <div class="col-span-2"><label class="text-blue-600 text-xs font-bold">할인 조건 1</label><input type="text" id="admin-zfold7-cond1" class="w-full border rounded p-2 text-xs"></div>
+                        <div class="col-span-2"><label class="text-blue-600 text-xs font-bold">할인 조건 2</label><input type="text" id="admin-zfold7-cond2" class="w-full border rounded p-2 text-xs"></div>
+                        <div class="col-span-2"><label class="text-blue-600 text-xs font-bold">할인 조건 3</label><input type="text" id="admin-zfold7-cond3" class="w-full border rounded p-2 text-xs"></div>
+                    </div>
+                </div>
+                <!-- Z Fold 5 -->
+                <div class="bg-white p-4 border rounded-xl shadow-sm">
+                    <h4 class="font-bold text-ibk-blue mb-3 border-b pb-2">7. 갤럭시 Z폴드5</h4>
+                    <div class="grid grid-cols-2 gap-4 text-sm">
+                        <div><label class="text-gray-500 text-xs">출고가</label><input type="text" id="admin-zfold5-price" class="w-full border rounded p-2"></div>
+                        <div><label class="text-ibk-accent text-xs font-bold">추가지원금</label><input type="text" id="admin-zfold5-support" class="w-full border rounded p-2"></div>
+                        <div><label class="text-gray-800 text-xs font-bold">기기값</label><input type="text" id="admin-zfold5-device" class="w-full border rounded p-2"></div>
+                        <div><label class="text-gray-500 text-xs">요금제</label><input type="text" id="admin-zfold5-plan" class="w-full border rounded p-2"></div>
+                        <div class="col-span-2 border-t border-dashed my-1"></div>
+                        <div class="col-span-2"><label class="text-blue-600 text-xs font-bold">할인 조건 1</label><input type="text" id="admin-zfold5-cond1" class="w-full border rounded p-2 text-xs"></div>
+                        <div class="col-span-2"><label class="text-blue-600 text-xs font-bold">할인 조건 2</label><input type="text" id="admin-zfold5-cond2" class="w-full border rounded p-2 text-xs"></div>
+                        <div class="col-span-2"><label class="text-blue-600 text-xs font-bold">할인 조건 3</label><input type="text" id="admin-zfold5-cond3" class="w-full border rounded p-2 text-xs"></div>
                     </div>
                 </div>
             </div>
             <div class="bg-white p-4 border-t flex gap-3 shrink-0">
-                <button onclick="closeAdminModal()" class="flex-1 py-3 bg-gray-200 rounded-xl font-bold hover:bg-gray-300">취소 닫기</button>
-                <button onclick="saveAdminData()" class="flex-1 py-3 bg-ibk-accent text-white rounded-xl font-bold hover:bg-ibk-hover shadow-lg">Firebase에 영구 저장하기</button>
+                <button onclick="closeAdminModal()" class="flex-1 py-3 bg-gray-200 rounded-xl font-bold hover:bg-gray-300 transition-colors">취소 닫기</button>
+                <button onclick="saveAdminData()" class="flex-1 py-3 bg-ibk-accent text-white rounded-xl font-bold hover:bg-ibk-hover shadow-lg transition-colors">Firebase에 영구 저장하기</button>
             </div>
         </div>
     </div>
@@ -423,6 +505,25 @@
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Toast 알림 로직 (alert 대체)
+        window.showToast = function(msg, isError = false) {
+            const toast = document.getElementById('custom-toast');
+            const toastMsg = document.getElementById('custom-toast-msg');
+            const icon = document.getElementById('custom-toast-icon');
+            
+            toastMsg.innerText = msg;
+            icon.className = isError ? "fas fa-exclamation-triangle" : "fas fa-check-circle";
+            
+            toast.className = `fixed top-5 left-1/2 transform -translate-x-1/2 px-6 py-3 rounded-full shadow-2xl z-[100] font-bold transition-all duration-300 flex items-center gap-3 ${isError ? 'bg-red-500 text-white' : 'bg-green-500 text-white'}`;
+            
+            toast.classList.remove('hidden', 'opacity-0', '-translate-y-10');
+            
+            setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-10');
+                setTimeout(() => toast.classList.add('hidden'), 300);
+            }, 3000);
+        };
 
         const firebaseConfig = {
             apiKey: "AIzaSyAdEM0zv3Sa5U_NSYxgXtJoVVuoD_FOuQs",
@@ -449,14 +550,14 @@
             s26p: { price: "1,353,000원", support: "353,000원", device: "1,000,000원", plan: "85,000원", ...defaultConds },
             s26: { price: "1,155,000원", support: "155,000원", device: "1,000,000원", plan: "61,000원", ...defaultConds },
             ip17: { price: "1,550,000원", support: "250,000원", device: "1,300,000원", plan: "85,000원", ...defaultConds },
-            kids: { price: "319,000원", support: "319,000원", device: "0원", plan: "29,000원", ...defaultConds }
+            zflip7: { price: "1,399,200원", support: "399,200원", device: "1,000,000원", plan: "85,000원", ...defaultConds },
+            zfold7: { price: "2,097,700원", support: "597,700원", device: "1,500,000원", plan: "85,000원", ...defaultConds },
+            zfold5: { price: "2,097,700원", support: "1,097,700원", device: "1,000,000원", plan: "85,000원", ...defaultConds }
         };
 
         try {
             app = initializeApp(firebaseConfig);
             auth = getAuth(app);
-            
-            // 🔥 수정된 부분: (default) 데이터베이스를 바라보도록 "hanbit0"을 삭제했습니다.
             db = getFirestore(app);
             
             const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'prices', 'current');
@@ -510,14 +611,33 @@
                 document.getElementById('val-ip17-cond2').innerText = window.deviceData.ip17.cond2;
                 document.getElementById('val-ip17-cond3').innerText = window.deviceData.ip17.cond3;
 
-                // Kids
-                document.getElementById('val-kids-price').innerText = window.deviceData.kids.price;
-                document.getElementById('val-kids-support').innerText = window.deviceData.kids.support;
-                document.getElementById('val-kids-device').innerText = window.deviceData.kids.device;
-                document.getElementById('val-kids-plan').innerText = window.deviceData.kids.plan;
-                document.getElementById('val-kids-cond1').innerText = window.deviceData.kids.cond1;
-                document.getElementById('val-kids-cond2').innerText = window.deviceData.kids.cond2;
-                document.getElementById('val-kids-cond3').innerText = window.deviceData.kids.cond3;
+                // Z Flip 7
+                document.getElementById('val-zflip7-price').innerText = window.deviceData.zflip7.price;
+                document.getElementById('val-zflip7-support').innerText = window.deviceData.zflip7.support;
+                document.getElementById('val-zflip7-device').innerText = window.deviceData.zflip7.device;
+                document.getElementById('val-zflip7-plan').innerText = window.deviceData.zflip7.plan;
+                document.getElementById('val-zflip7-cond1').innerText = window.deviceData.zflip7.cond1;
+                document.getElementById('val-zflip7-cond2').innerText = window.deviceData.zflip7.cond2;
+                document.getElementById('val-zflip7-cond3').innerText = window.deviceData.zflip7.cond3;
+
+                // Z Fold 7
+                document.getElementById('val-zfold7-price').innerText = window.deviceData.zfold7.price;
+                document.getElementById('val-zfold7-support').innerText = window.deviceData.zfold7.support;
+                document.getElementById('val-zfold7-device').innerText = window.deviceData.zfold7.device;
+                document.getElementById('val-zfold7-plan').innerText = window.deviceData.zfold7.plan;
+                document.getElementById('val-zfold7-cond1').innerText = window.deviceData.zfold7.cond1;
+                document.getElementById('val-zfold7-cond2').innerText = window.deviceData.zfold7.cond2;
+                document.getElementById('val-zfold7-cond3').innerText = window.deviceData.zfold7.cond3;
+
+                // Z Fold 5
+                document.getElementById('val-zfold5-price').innerText = window.deviceData.zfold5.price;
+                document.getElementById('val-zfold5-support').innerText = window.deviceData.zfold5.support;
+                document.getElementById('val-zfold5-device').innerText = window.deviceData.zfold5.device;
+                document.getElementById('val-zfold5-plan').innerText = window.deviceData.zfold5.plan;
+                document.getElementById('val-zfold5-cond1').innerText = window.deviceData.zfold5.cond1;
+                document.getElementById('val-zfold5-cond2').innerText = window.deviceData.zfold5.cond2;
+                document.getElementById('val-zfold5-cond3').innerText = window.deviceData.zfold5.cond3;
+
             } catch(e){}
         };
         
@@ -526,8 +646,15 @@
             const time = document.getElementById('timeSelect').value;
             const carrier = document.querySelector('input[name="carrier"]:checked').value;
             const msg = `[IBK기업은행 임직원 특판 상담신청]\n이름: ${document.getElementById('userName').value}\n연락처: ${document.getElementById('userPhone').value}\n통신사: ${carrier}\n기종: ${document.getElementById('modelSelect').value}\n시간: ${time}`;
-            const t = document.createElement("textarea"); t.value = msg; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t);
-            window.location.href = "http://pf.kakao.com/_rExbYG/chat";
+            
+            const t = document.createElement("textarea"); t.value = msg; document.body.appendChild(t); t.select(); 
+            document.execCommand('copy'); 
+            document.body.removeChild(t);
+            
+            window.showToast("상담 내용이 복사되었습니다. 카카오톡에 붙여넣기 해주세요!");
+            setTimeout(() => {
+                window.location.href = "http://pf.kakao.com/_rExbYG/chat";
+            }, 1000);
         };
 
         window.openPasswordModal = function() { 
@@ -550,7 +677,7 @@
 
             try {
                 await signInWithEmailAndPassword(auth, email, pwd);
-                alert("✅ 관리자 로그인 성공!\n이제 데이터 정정 및 저장이 가능합니다.");
+                window.showToast("관리자 로그인 성공! 데이터 정정이 가능합니다.");
                 window.closePasswordModal();
                 
                 // 관리자 모달에 현재 데이터 채워넣기
@@ -590,20 +717,38 @@
                 document.getElementById('admin-ip17-cond2').value = window.deviceData.ip17.cond2;
                 document.getElementById('admin-ip17-cond3').value = window.deviceData.ip17.cond3;
 
-                // Kids
-                document.getElementById('admin-kids-price').value = window.deviceData.kids.price;
-                document.getElementById('admin-kids-support').value = window.deviceData.kids.support;
-                document.getElementById('admin-kids-device').value = window.deviceData.kids.device;
-                document.getElementById('admin-kids-plan').value = window.deviceData.kids.plan;
-                document.getElementById('admin-kids-cond1').value = window.deviceData.kids.cond1;
-                document.getElementById('admin-kids-cond2').value = window.deviceData.kids.cond2;
-                document.getElementById('admin-kids-cond3').value = window.deviceData.kids.cond3;
+                // Z Flip 7
+                document.getElementById('admin-zflip7-price').value = window.deviceData.zflip7.price;
+                document.getElementById('admin-zflip7-support').value = window.deviceData.zflip7.support;
+                document.getElementById('admin-zflip7-device').value = window.deviceData.zflip7.device;
+                document.getElementById('admin-zflip7-plan').value = window.deviceData.zflip7.plan;
+                document.getElementById('admin-zflip7-cond1').value = window.deviceData.zflip7.cond1;
+                document.getElementById('admin-zflip7-cond2').value = window.deviceData.zflip7.cond2;
+                document.getElementById('admin-zflip7-cond3').value = window.deviceData.zflip7.cond3;
+
+                // Z Fold 7
+                document.getElementById('admin-zfold7-price').value = window.deviceData.zfold7.price;
+                document.getElementById('admin-zfold7-support').value = window.deviceData.zfold7.support;
+                document.getElementById('admin-zfold7-device').value = window.deviceData.zfold7.device;
+                document.getElementById('admin-zfold7-plan').value = window.deviceData.zfold7.plan;
+                document.getElementById('admin-zfold7-cond1').value = window.deviceData.zfold7.cond1;
+                document.getElementById('admin-zfold7-cond2').value = window.deviceData.zfold7.cond2;
+                document.getElementById('admin-zfold7-cond3').value = window.deviceData.zfold7.cond3;
+
+                // Z Fold 5
+                document.getElementById('admin-zfold5-price').value = window.deviceData.zfold5.price;
+                document.getElementById('admin-zfold5-support').value = window.deviceData.zfold5.support;
+                document.getElementById('admin-zfold5-device').value = window.deviceData.zfold5.device;
+                document.getElementById('admin-zfold5-plan').value = window.deviceData.zfold5.plan;
+                document.getElementById('admin-zfold5-cond1').value = window.deviceData.zfold5.cond1;
+                document.getElementById('admin-zfold5-cond2').value = window.deviceData.zfold5.cond2;
+                document.getElementById('admin-zfold5-cond3').value = window.deviceData.zfold5.cond3;
                 
                 document.getElementById('adminModal').classList.remove('hidden'); 
             } catch (error) {
                 console.error("로그인 에러:", error);
                 const errMsg = document.getElementById('passwordErrorMsg');
-                errMsg.innerText = "로그인 실패: 이메일이나 비밀번호가 잘못되었습니다. (" + error.message + ")";
+                errMsg.innerText = "로그인 실패: 이메일이나 비밀번호가 잘못되었습니다.";
                 errMsg.classList.remove('hidden'); 
             }
         };
@@ -648,14 +793,32 @@
             window.deviceData.ip17.cond2 = document.getElementById('admin-ip17-cond2').value;
             window.deviceData.ip17.cond3 = document.getElementById('admin-ip17-cond3').value;
 
-            // Kids
-            window.deviceData.kids.price = document.getElementById('admin-kids-price').value;
-            window.deviceData.kids.support = document.getElementById('admin-kids-support').value;
-            window.deviceData.kids.device = document.getElementById('admin-kids-device').value;
-            window.deviceData.kids.plan = document.getElementById('admin-kids-plan').value;
-            window.deviceData.kids.cond1 = document.getElementById('admin-kids-cond1').value;
-            window.deviceData.kids.cond2 = document.getElementById('admin-kids-cond2').value;
-            window.deviceData.kids.cond3 = document.getElementById('admin-kids-cond3').value;
+            // Z Flip 7
+            window.deviceData.zflip7.price = document.getElementById('admin-zflip7-price').value;
+            window.deviceData.zflip7.support = document.getElementById('admin-zflip7-support').value;
+            window.deviceData.zflip7.device = document.getElementById('admin-zflip7-device').value;
+            window.deviceData.zflip7.plan = document.getElementById('admin-zflip7-plan').value;
+            window.deviceData.zflip7.cond1 = document.getElementById('admin-zflip7-cond1').value;
+            window.deviceData.zflip7.cond2 = document.getElementById('admin-zflip7-cond2').value;
+            window.deviceData.zflip7.cond3 = document.getElementById('admin-zflip7-cond3').value;
+
+            // Z Fold 7
+            window.deviceData.zfold7.price = document.getElementById('admin-zfold7-price').value;
+            window.deviceData.zfold7.support = document.getElementById('admin-zfold7-support').value;
+            window.deviceData.zfold7.device = document.getElementById('admin-zfold7-device').value;
+            window.deviceData.zfold7.plan = document.getElementById('admin-zfold7-plan').value;
+            window.deviceData.zfold7.cond1 = document.getElementById('admin-zfold7-cond1').value;
+            window.deviceData.zfold7.cond2 = document.getElementById('admin-zfold7-cond2').value;
+            window.deviceData.zfold7.cond3 = document.getElementById('admin-zfold7-cond3').value;
+
+            // Z Fold 5
+            window.deviceData.zfold5.price = document.getElementById('admin-zfold5-price').value;
+            window.deviceData.zfold5.support = document.getElementById('admin-zfold5-support').value;
+            window.deviceData.zfold5.device = document.getElementById('admin-zfold5-device').value;
+            window.deviceData.zfold5.plan = document.getElementById('admin-zfold5-plan').value;
+            window.deviceData.zfold5.cond1 = document.getElementById('admin-zfold5-cond1').value;
+            window.deviceData.zfold5.cond2 = document.getElementById('admin-zfold5-cond2').value;
+            window.deviceData.zfold5.cond3 = document.getElementById('admin-zfold5-cond3').value;
             
             window.renderDevices();
 
@@ -665,14 +828,14 @@
                     await setDoc(docRef, window.deviceData);
                     const msg = document.getElementById('admin-save-msg');
                     msg.classList.remove('hidden');
-                    alert("✅ 요금 데이터가 성공적으로 클라우드에 영구 저장되었습니다!");
+                    window.showToast("요금 데이터가 클라우드에 영구 저장되었습니다!");
                     setTimeout(() => { msg.classList.add('hidden'); window.closeAdminModal(); }, 1500);
                 } catch(e) { 
-                    alert("❌ 데이터베이스 저장 실패!\n원인: " + e.message);
+                    window.showToast("데이터베이스 저장 실패: " + e.message, true);
                     console.error("Firebase Save Error:", e); 
                 }
             } else {
-                alert("❌ 저장 권한이 없습니다! 다시 로그인해 주세요.");
+                window.showToast("저장 권한이 없습니다. 다시 로그인해 주세요.", true);
             }
         };
 
